@@ -16,3 +16,6 @@ Controle financeiro pessoal
 Abra o `index.html` no navegador
 ## Autor
 Pedro Silva de Aquino
+## Diagrama de classes 
+Versão 1
+![Diagrama de classes](diagrama-classes.png)
