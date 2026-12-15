@@ -39,3 +39,29 @@ bool Carteira::remover(int id) {
     }
     return false;
 }
+
+//Calcula o total de receitas de um mês em centavos
+//O mês é informado no formato "AAAA-MM", por exemplo "2026-12"
+//Só entram na soma as transações cuja data começa com esse mês (os 7 primeiros caracteres de "AAAA-MM-DD") e que aumentam o saldo,
+//ou seja, as que têm impacto() positivo.
+//Se não houver receitas no mês, devolve 0.
+long long Carteira::totalReceitas(const std::string& mes) const {
+    long long total = 0;
+    for (const auto& transacao : _transacoes) {
+        if (transacao->getData().substr(0, 7) == mes && transacao->impacto() > 0) {
+            total += transacao->impacto();
+        }
+    }
+    return total;
+}
+
+//Segue a lógica do total receitas
+long long Carteira::totalDespesas(const std::string& mes) const{
+    long long total = 0;
+    for (const auto& transacao : _transacoes){
+        if(transacao->getData().substr(0,7) == mes && transacao -> impacto() < 0){
+            total -= transacao-> impacto();
+        }
+    }
+    return total;
+}
