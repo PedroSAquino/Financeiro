@@ -1,0 +1,24 @@
+#ifndef CARTEIRA_HPP
+#define CARTEIRA_HPP
+#include <vector>
+#include <memory>
+#include <string>
+#include "Transacao.hpp"
+
+
+class Carteira {
+ private:
+    int _proximoId;
+    std::vector<std::unique_ptr<Transacao>> _transacoes;
+ public:
+    Carteira();
+    void adicionar(std::unique_ptr<Transacao> transacao);
+    bool remover(int id);
+    long long saldo() const;
+    long long totalReceitas(const std::string& mes) const;
+    long long totalDespesas(const std::string& mes) const;
+    long long acumuladoAte(const std::string& mes) const;
+};
+
+
+#endif
