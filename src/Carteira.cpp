@@ -78,3 +78,7 @@ long long Carteira::acumuladoAte(const std::string& mes) const {
     }
     return total;
 }
+//Devolve a lista de transações apenas para leitura
+const std::vector<std::unique_ptr<Transacao>>& Carteira::transacoes() const {
+    return _transacoes;
+}

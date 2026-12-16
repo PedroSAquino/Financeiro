@@ -21,7 +21,7 @@ int main() {
     testarData(carteira, "08/12/2026");
     testarData(carteira, "abcd-ef-gh");
     testarData(carteira, "");
-
+     
     try {
         carteira.adicionar(std::make_unique<Despesa>("2026-12-08", "Teste", "Outros", 0));
     } catch (const std::invalid_argument& erro) {
