@@ -65,3 +65,16 @@ long long Carteira::totalDespesas(const std::string& mes) const{
     }
     return total;
 }
+
+//Calcula o saldo acumulado até o fim de um mês em centavos
+// Soma o impacto() de todas as transações cujo mês é igual ou anterior ao informado, então receitas somam e despesas subtraem
+// Se não houver transações até esse mês, devolve 0.
+long long Carteira::acumuladoAte(const std::string& mes) const {
+    long long total = 0;
+    for (const auto& transacao : _transacoes) {
+        if (transacao->getData().substr(0,7) <= mes) {
+            total += transacao->impacto();
+        }
+    }
+    return total;
+}
