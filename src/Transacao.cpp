@@ -1,7 +1,25 @@
 #include "Transacao.hpp"
+#include <stdexcept>
+#include <cctype>
 
 Transacao::Transacao(const std::string& data, const std::string& descricao, const std::string& categoria, long long centavos) :
-    _id(0), _data(data), _descricao(descricao), _categoria(categoria), _centavos(centavos) {}
+    _id(0), _data(data), _descricao(descricao), _categoria(categoria), _centavos(centavos) {
+    if(centavos <= 0){
+        throw std::invalid_argument("O valor deve ser maior que 0");
+    }
+    if(descricao.empty()){
+        throw std::invalid_argument("Você deve preencher o campo da descrição");
+    }
+    if(data.size() != 10 || data[4] != '-' || data[7] != '-' ){
+        throw std::invalid_argument("A data deve seguir o formato AAAA-MM-DD");
+    }
+    for (int i = 0; i < 10; i++) {
+      if (i == 4 || i == 7) continue;
+      if (!std::isdigit(static_cast<unsigned char>(data[i]))) {
+        throw std::invalid_argument("A data deve seguir o formato AAAA-MM-DD");
+    }
+}
+}
 
 int Transacao::getId() const {
     return _id;
