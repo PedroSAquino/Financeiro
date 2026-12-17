@@ -23,3 +23,37 @@ std::string converterData(const std::string& texto){
   }
   return ano + '-' + mes + '-' + dia;
 }
+
+long long converterValor(const std::string& texto){
+  const std::string erro = "Digite o valor no formato: 180,50";
+  if(texto.empty()){
+    throw std::invalid_argument(erro);
+  }
+  std::string copia = texto;
+  for(char& c : copia){
+    if(c == '.'){
+      c = ',';
+    }
+  }
+  std::string reais;
+  std::string centavos;
+  size_t pos = copia.find(',');
+  if (pos == std::string::npos) {
+     reais = copia;
+     centavos = "00";
+  } else {
+     reais = copia.substr(0, pos);
+     centavos = copia.substr(pos + 1);
+ }
+ if(reais.empty() || !soDigito(reais) || reais.size() > 12){
+  throw std::invalid_argument(erro);
+ }
+ if(centavos.empty() || !soDigito(centavos) || centavos.size() > 2){
+  throw std::invalid_argument(erro);
+ }
+ if (centavos.size() == 1) {
+    centavos += "0";
+}
+
+  return std::stoll(reais) * 100 + std::stoll(centavos);
+}
