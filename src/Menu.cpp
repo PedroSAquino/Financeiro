@@ -1,5 +1,7 @@
 #include "Menu.hpp"
+#include "Formatacao.hpp"
 #include <iostream>
+
 
 Menu::Menu(Carteira& carteira) : _carteira(carteira) {}
 
@@ -15,7 +17,17 @@ void Menu::mostrarOpcoes() const {
 }
 
 void Menu::listar() const {
-    std::cout << "Listar: em construcao\n";
+    if (_carteira.transacoes().empty()) {
+        std::cout << "Nenhum lancamento\n";
+        return;
+    }
+
+    for (const auto& t : _carteira.transacoes()) {
+        std::cout << t->getId() << " | "
+                  << t->getData() << " | "
+                  << t->getDescricao() << " | "
+                  << formatarCentavos(t->impacto()) << "\n";
+    }
 }
 
 void Menu::adicionar(bool ehReceita) {
