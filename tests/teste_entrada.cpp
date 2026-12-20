@@ -16,8 +16,23 @@ void testarValor(const std::string& texto) {
         std::cout << "[" << texto << "] erro: " << erro.what() << "\n";
     }
 }
+void testarMes(const std::string& texto) {
+    try {
+        std::string resultado = converterMes(texto);
+        std::cout << "[" << texto << "] -> " << resultado << "\n";
+    } catch (const std::invalid_argument& erro) {
+        std::cout << "[" << texto << "] erro: " << erro.what() << "\n";
+    }
+}
 
 int main() {
+    testarMes("12/2026");
+    testarMes("01/2027");
+    testarMes("2026-12");
+    testarMes("1/2026");
+    testarMes("ab/2026");
+    testarMes("13/2026");
+    testarMes("");
     testarData("08/12/2026");
     testarData("2026-12-08");
     testarData("8/12/2026");

@@ -57,3 +57,16 @@ long long converterValor(const std::string& texto){
 
   return std::stoll(reais) * 100 + std::stoll(centavos);
 }
+
+std::string converterMes(const std::string& texto){
+ const std::string erro = "Digite o mês no formato: MM/AAAA";
+ if(texto.size() != 7 || texto[2] != '/'){
+  throw std::invalid_argument(erro);
+ }
+ std::string mes = texto.substr(0,2);
+ std::string ano = texto.substr(3, 4);
+ if(!soDigito(mes) || !soDigito(ano)){
+  throw std::invalid_argument(erro);
+ }
+ return ano + "-" + mes;
+}

@@ -4,5 +4,6 @@
 
 long long converterValor(const std::string& texto);
 std::string converterData(const std::string& texto);
+std::string converterMes(const std::string& texto);
 
 #endif
