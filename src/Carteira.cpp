@@ -1,5 +1,6 @@
 #include "Carteira.hpp"
 #include <utility>
+#include <fstream>
 
 Carteira::Carteira() : _proximoId(1) {}
 
@@ -81,4 +82,16 @@ long long Carteira::acumuladoAte(const std::string& mes) const {
 //Devolve a lista de transações apenas para leitura
 const std::vector<std::unique_ptr<Transacao>>& Carteira::transacoes() const {
     return _transacoes;
+}
+
+bool Carteira:: salvar(const std::string& caminho) const{
+  std::ofstream arquivo(caminho);
+  if(!arquivo.is_open()){
+    return false;
+  }
+  for(const auto& t: _transacoes){
+    char tipo = (t->impacto() > 0) ? 'R' : 'D';
+    arquivo << tipo << ";" << t->getData() << ";" << t->getDescricao() << ";" << t-> getCategoria() << ";" << t-> getCentavos() << '\n';
+  }
+  return true;
 }
