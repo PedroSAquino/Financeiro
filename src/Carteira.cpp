@@ -132,3 +132,15 @@ bool Carteira::carregar(const std::string& caminho) {
     }
     return true;
 }
+
+std::vector<const Transacao*> Carteira::buscar(const std::string& texto) const {
+    std::vector<const Transacao*> resultado;
+    for (const auto& t : _transacoes) {
+        bool naDescricao = t->getDescricao().find(texto) != std::string::npos;
+        bool naCategoria = t->getCategoria().find(texto) != std::string::npos;
+        if (naDescricao || naCategoria) {
+            resultado.push_back(t.get());
+        }
+    }
+    return resultado;
+}

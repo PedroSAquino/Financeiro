@@ -19,6 +19,7 @@ class Carteira {
     long long totalDespesas(const std::string& mes) const;
     long long acumuladoAte(const std::string& mes) const;
     const std::vector<std::unique_ptr<Transacao>>& transacoes() const;
+    std::vector<const Transacao*> buscar(const std::string& texto) const;
     bool salvar(const std::string& caminho) const;
     bool carregar(const std::string& caminho);
 };
