@@ -11,6 +11,7 @@ class Menu {
   void listar() const;
   void adicionar(bool ehReceita);
   void remover();
+  void buscar() const;
   void resumo() const;
  public:
   Menu(Carteira& carteira, const std::string& arquivo);

@@ -17,6 +17,7 @@ void Menu::mostrarOpcoes() const {
   std::cout << "3. Listar lançamento" << std::endl;
   std::cout << "4. Remover lançamento" << std::endl;
   std::cout << "5. Resumo do mês" << std::endl;
+  std::cout << "6. Buscar lançamento" << std::endl;
   std::cout << "0. Sair" << std::endl;
   std::cout << "O que deseja fazer? ";
 }
@@ -135,6 +136,9 @@ void Menu::executar(){
     else if(opcao == 5){
         resumo();
     }
+    else if(opcao == 6){
+        buscar();
+    }
     else if(opcao == 0){
         std::cout << "Até logo!" << std:: endl;
     }
@@ -142,4 +146,18 @@ void Menu::executar(){
         std::cout << "Opção inválida" << std::endl;
     }
   }
+}
+
+void Menu::buscar() const {
+    std::string texto;
+    std::cout << "Buscar por: ";
+    std::getline(std::cin, texto);
+    auto achados = _carteira.buscar(texto);
+    if (achados.empty()) {
+        std::cout << "Nenhum lancamento encontrado\n";
+        return;
+    }
+    for (const Transacao* t : achados) {
+        std::cout << t->getId() << " | " << t->getData() << " | " << t->getDescricao() << " | "  << formatarCentavos(t->impacto()) << "\n";
+    }
 }
