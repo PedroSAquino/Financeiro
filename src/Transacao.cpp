@@ -18,7 +18,10 @@ Transacao::Transacao(const std::string& data, const std::string& descricao, cons
       if (!std::isdigit(static_cast<unsigned char>(data[i]))) {
         throw std::invalid_argument("A data deve seguir o formato AAAA-MM-DD");
     }
-}
+    }
+    if(descricao.find(';') != std::string::npos || categoria.find(';') != std::string::npos){
+        throw std::invalid_argument("Não use ponto e vírgula (;) no texto"); 
+    }
 }
 
 int Transacao::getId() const {
