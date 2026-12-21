@@ -1,7 +1,12 @@
-#include "Menu.hpp"
-#include "Formatacao.hpp"
 #include <iostream>
-
+#include <string>
+#include <memory>
+#include <stdexcept>
+#include "Menu.hpp"
+#include "Entrada.hpp"
+#include "Formatacao.hpp"
+#include "Receita.hpp"
+#include "Despesa.hpp"
 
 Menu::Menu(Carteira& carteira) : _carteira(carteira) {}
 
@@ -31,9 +36,28 @@ void Menu::listar() const {
 }
 
 void Menu::adicionar(bool ehReceita) {
-    std::cout << (ehReceita ? "Receita" : "Despesa") << ": em construcao\n";
+    std::string descricao, categoria, textoValor, textoData;
+    std::cout << "Descricao: ";
+    std::getline(std::cin, descricao);
+    std::cout << "Categoria: ";
+    std::getline(std::cin, categoria);
+    std::cout << "Valor (ex: 180,50): ";
+    std::getline(std::cin, textoValor);
+    std::cout << "Data (DD/MM/AAAA): ";
+    std::getline(std::cin, textoData);
+    try {
+        long long centavos = converterValor(textoValor);  
+        std::string data = converterData(textoData);  
+        if (ehReceita) {
+            _carteira.adicionar(std::make_unique<Receita>(data, descricao, categoria, centavos));
+        } else {
+            _carteira.adicionar(std::make_unique<Despesa>(data, descricao, categoria, centavos));
+        }
+        std::cout << "Lancamento adicionado!\n";
+    } catch (const std::invalid_argument& erro) {
+        std::cout << "Erro: " << erro.what() << "\n";   // 7) qual método devolve a mensagem?
+    }
 }
-
 void Menu::remover() {
     std::cout << "Remover: em construcao\n";
 }
