@@ -55,11 +55,31 @@ void Menu::adicionar(bool ehReceita) {
         }
         std::cout << "Lancamento adicionado!\n";
     } catch (const std::invalid_argument& erro) {
-        std::cout << "Erro: " << erro.what() << "\n";   // 7) qual método devolve a mensagem?
+        std::cout << "Erro: " << erro.what() << "\n";   
     }
 }
+
 void Menu::remover() {
-    std::cout << "Remover: em construcao\n";
+    if (_carteira.transacoes().empty()) {
+        std::cout << "Nenhum lancamento para remover\n";
+        return;
+    }
+    listar();  
+    std::cout << "Id do lancamento a remover: ";
+    int id;
+    std::cin >> id;
+    if (std::cin.fail()) {
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
+        std::cout << "Entrada Inválida" << std:: endl;
+        return;
+    }
+    std::cin.ignore(10000, '\n');
+    if (_carteira.remover(id)) {        
+        std::cout << "Removido!\n";
+    } else {
+        std::cout << "Id nao encontrado\n";
+    }
 }
 
 void Menu::resumo() const {
