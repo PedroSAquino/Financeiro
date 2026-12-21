@@ -3,7 +3,8 @@
 
 int main() {
     Carteira carteira;
-    Menu menu(carteira);
+    carteira.carregar("dados.txt");      // 1) qual metodo le do arquivo?
+    Menu menu(carteira, "dados.txt");
     menu.executar();
     return 0;
 }

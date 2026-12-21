@@ -8,7 +8,7 @@
 #include "Receita.hpp"
 #include "Despesa.hpp"
 
-Menu::Menu(Carteira& carteira) : _carteira(carteira) {}
+Menu::Menu(Carteira& carteira, const std::string& arquivo) : _carteira(carteira), _arquivo(arquivo) {}
 
 void Menu::mostrarOpcoes() const { 
   std::cout << "\n=== Minhas Financas ===" << std::endl;  
@@ -53,6 +53,9 @@ void Menu::adicionar(bool ehReceita) {
         } else {
             _carteira.adicionar(std::make_unique<Despesa>(data, descricao, categoria, centavos));
         }
+        if (!_carteira.salvar(_arquivo)) {
+             std::cout << "Aviso: nao foi possivel salvar em " << _arquivo << "\n";
+        }
         std::cout << "Lancamento adicionado!\n";
     } catch (const std::invalid_argument& erro) {
         std::cout << "Erro: " << erro.what() << "\n";   
@@ -75,7 +78,10 @@ void Menu::remover() {
         return;
     }
     std::cin.ignore(10000, '\n');
-    if (_carteira.remover(id)) {        
+    if (_carteira.remover(id)) {     
+        if(!_carteira.salvar(_arquivo)){
+            std::cout << "Aviso: nao foi possivel salvar em " << _arquivo << "\n";
+        }   
         std::cout << "Removido!\n";
     } else {
         std::cout << "Id nao encontrado\n";
