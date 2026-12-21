@@ -83,7 +83,23 @@ void Menu::remover() {
 }
 
 void Menu::resumo() const {
-    std::cout << "Resumo: em construcao\n";
+    std::string textoMes;
+    std::cout << "Mes (MM/AAAA): ";
+    std::getline(std::cin, textoMes);
+    try {
+        std::string mes = converterMes(textoMes);                  
+        long long receitas  = _carteira.totalReceitas(mes);            
+        long long despesas  = _carteira.totalDespesas(mes);             
+        long long acumulado = _carteira.acumuladoAte(mes);             
+        long long saldo     = _carteira.saldo();              
+        std::cout << "Receitas:  " << formatarCentavos(receitas) << "\n";
+        std::cout << "Despesas:  " << formatarCentavos(despesas) << "\n";
+        std::cout << "Resultado do mês: " << formatarCentavos(receitas - despesas) << "\n";
+        std::cout << "Acumulado ate o mês: " << formatarCentavos(acumulado) << "\n";
+        std::cout << "Saldo atual: " << formatarCentavos(saldo) << "\n";
+    } catch (const std::invalid_argument& erro) {
+        std::cout << "Erro: " << erro.what() << "\n";
+    }
 }
 
 void Menu::executar(){
