@@ -16,6 +16,7 @@ Os valores em dinheiro são guardados em **centavos**, como `long long`, para ev
 
 *Versão 1a*
 
+markdown
 ## O que já funciona
 
 Menu de console com:
@@ -24,8 +25,9 @@ Menu de console com:
 - Listar lançamentos
 - Remover um lançamento pelo id
 - Resumo de um mês: receitas, despesas, resultado do mês, acumulado e saldo atual
+- Dados salvos automaticamente em `dados.txt` e carregados ao abrir o programa
 
-Os dados ficam só na memória por enquanto: ao fechar o programa, eles são perdidos.
+O arquivo `dados.txt` fica só no seu computador e não é enviado ao GitHub.
 
 ## Estrutura do projeto
 
