@@ -144,3 +144,13 @@ std::vector<const Transacao*> Carteira::buscar(const std::string& texto) const {
     }
     return resultado;
 }
+
+std::vector<const Transacao*> Carteira:: filtrarPorMes(const std::string& mes) const{
+    std::vector<const Transacao*> resultado;
+    for(const auto& t : _transacoes){
+        if(t-> getData().substr(0,7) == mes){
+            resultado.push_back(t.get());
+        }
+    }
+    return resultado;
+}
