@@ -1,6 +1,10 @@
 #include "Carteira.hpp"
 #include <utility>
 #include <fstream>
+#include <memory>
+#include <sstream>
+#include "Receita.hpp"
+#include "Despesa.hpp"
 
 Carteira::Carteira() : _proximoId(1) {}
 
@@ -94,4 +98,37 @@ bool Carteira:: salvar(const std::string& caminho) const{
     arquivo << tipo << ";" << t->getData() << ";" << t->getDescricao() << ";" << t-> getCategoria() << ";" << t-> getCentavos() << '\n';
   }
   return true;
+}
+
+bool Carteira::carregar(const std::string& caminho) {
+    std::ifstream arquivo(caminho);
+    if (!arquivo.is_open()) {
+        return false;
+    }
+    std::string linha;
+    while (std::getline(arquivo, linha)) {                  
+        if (linha.empty()) {
+            continue;
+        }
+        std::istringstream campos(linha);
+        std::string tipo, data, descricao, categoria, centavosTexto;
+        std::getline(campos, tipo, ';');
+        std::getline(campos, data, ';');
+        std::getline(campos, descricao, ';');     
+        std::getline(campos, categoria, ';');      
+        std::getline(campos, centavosTexto);            
+        try {
+            long long centavos = std::stoll(centavosTexto);
+            if (tipo == "R") {
+                adicionar(std::make_unique<Receita>(data, descricao, categoria, centavos));
+            } else if (tipo == "D") {
+                adicionar(std::make_unique<Despesa>(data, descricao, categoria, centavos ));
+            } else {
+                return false;                             
+            }
+        } catch (const std::exception&) {
+            return false;                                 
+        }
+    }
+    return true;
 }
