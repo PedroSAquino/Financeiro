@@ -40,7 +40,7 @@ docs/      diagramas e documentação
 
 ## Roteiro
 
-- [x] Versão 1a: núcleo em C++ com menu de console
+- [x] núcleo em C++ com menu de console e dados salvos em arquivo
 - [ ] Versão 1b: interface web com gráficos mensal e acumulado
 - [ ] Versão 2: categorias, edição, filtro e busca
 - [ ] Versão 3: backup e exportação em CSV
