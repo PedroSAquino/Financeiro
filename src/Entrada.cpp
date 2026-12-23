@@ -68,5 +68,10 @@ std::string converterMes(const std::string& texto){
  if(!soDigito(mes) || !soDigito(ano)){
   throw std::invalid_argument(erro);
  }
+ int numero = std::stoi(mes);
+ if(numero < 1 || numero > 12){
+  throw std::invalid_argument(erro);
+ } 
+
  return ano + "-" + mes;
 }
