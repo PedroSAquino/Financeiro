@@ -106,6 +106,14 @@ void Menu::resumo() const {
         std::cout << "Resultado do mês: " << formatarCentavos(receitas - despesas) << "\n";
         std::cout << "Acumulado ate o mês: " << formatarCentavos(acumulado) << "\n";
         std::cout << "Saldo atual: " << formatarCentavos(saldo) << "\n";
+        auto porCategoria = _carteira.gastoPorCategoria(mes);          
+        if (!porCategoria.empty()) {
+            std::cout << "\nGastos por categoria:\n";
+            for (const auto& par : porCategoria) {
+                std::cout << "  " << par.first << ": "          
+                << formatarCentavos(par.second) << "\n";   
+    }
+}
     } catch (const std::invalid_argument& erro) {
         std::cout << "Erro: " << erro.what() << "\n";
     }
