@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include <string>
 #include <memory>
 #include <stdexcept>
@@ -18,6 +19,7 @@ void Menu::mostrarOpcoes() const {
   std::cout << "4. Remover lançamento" << std::endl;
   std::cout << "5. Resumo do mês" << std::endl;
   std::cout << "6. Buscar lançamento" << std::endl;
+  std::cout << "7. Listar por mês" << std::endl;
   std::cout << "0. Sair" << std::endl;
   std::cout << "O que deseja fazer? ";
 }
@@ -139,6 +141,9 @@ void Menu::executar(){
     else if(opcao == 6){
         buscar();
     }
+    else if(opcao == 7){
+        listarPorMes();
+    }
     else if(opcao == 0){
         std::cout << "Até logo!" << std:: endl;
     }
@@ -152,12 +157,29 @@ void Menu::buscar() const {
     std::string texto;
     std::cout << "Buscar por: ";
     std::getline(std::cin, texto);
-    auto achados = _carteira.buscar(texto);
-    if (achados.empty()) {
+    mostrarLista(_carteira.buscar(texto));
+}
+
+void Menu::mostrarLista(const std::vector<const Transacao*>& lista) const {
+    if (lista.empty()) {
         std::cout << "Nenhum lancamento encontrado\n";
         return;
     }
-    for (const Transacao* t : achados) {
-        std::cout << t->getId() << " | " << t->getData() << " | " << t->getDescricao() << " | "  << formatarCentavos(t->impacto()) << "\n";
+    for (const Transacao* t : lista) {
+        std::cout << t->getId() << " | " << t->getData() << " | "
+                  << t->getDescricao() << " | "
+                  << formatarCentavos(t->impacto()) << "\n";
     }
+}
+
+void Menu::listarPorMes() const{
+ std::string textoMes;
+ std::cout << "Mês(MM/AAAA): ";
+ std::getline(std::cin, textoMes);
+ try{
+    std::string mes = converterMes(textoMes);
+    mostrarLista(_carteira.filtrarPorMes(mes));
+ } catch(const std::invalid_argument& erro) {
+    std::cout << "Erro: " << erro.what() << std::endl;
+ }
 }
