@@ -70,3 +70,4 @@ Testing/
 # Dados pessoais (nunca enviar ao GitHub)
 dados.txt
 teste_*.txt
+*.csv
