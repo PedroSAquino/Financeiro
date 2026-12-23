@@ -20,6 +20,7 @@ void Menu::mostrarOpcoes() const {
   std::cout << "5. Resumo do mês" << std::endl;
   std::cout << "6. Buscar lançamento" << std::endl;
   std::cout << "7. Listar por mês" << std::endl;
+  std::cout << "8. Editar lançamento" << std::endl;
   std::cout << "0. Sair" << std::endl;
   std::cout << "O que deseja fazer? ";
 }
@@ -137,6 +138,9 @@ void Menu::executar(){
     else if(opcao == 7){
         listarPorMes();
     }
+    else if(opcao == 8){
+        editar();
+    }
     else if(opcao == 0){
         std::cout << "Até logo!" << std:: endl;
     }
@@ -195,4 +199,45 @@ std::unique_ptr<Transacao> Menu::lerLancamento(bool ehReceita) const {
         return std::make_unique<Receita>(data, descricao, categoria, centavos);
     }
     return std::make_unique<Despesa>(data, descricao, categoria, centavos);
+}
+
+void Menu::editar(){
+    if(_carteira.transacoes().empty()){
+        std::cout << "Nenhum lançamento para editar!" << std::endl;
+        return;
+    }
+    listar();
+    std::cout << "ID do lançamento: " << std::endl;
+    int id;
+    std::cin >> id;
+    if(std::cin.fail()){
+        std::cin.clear();
+        std::cin.ignore(1000, '\n');
+        std::cout << "Entrada inválida! " << std::endl;
+        return;
+    }
+    std::cin.ignore(1000,'\n');
+    std::cout << "Tipo (1 = Receita, 2 = Despesa): ";
+    int tipo;
+    std::cin >> tipo;
+    if(std::cin.fail() || (tipo != 1 && tipo != 2)){
+      std::cin.clear();
+      std::cin.ignore(1000,'\n');
+      std::cout << "Entrada inválida! " << std::endl;
+      return;
+    }
+    std::cin.ignore(1000,'\n');
+    try {
+      auto nova = lerLancamento(tipo == 1);
+      if(_carteira.editar(id, std::move(nova))){
+        if(!_carteira.salvar(_arquivo)){
+            std::cout << "Aviso: não foi possível salvar em " << _arquivo << "\n";
+        }
+        std::cout << "Lançamento editado!" << std::endl;    
+      }  else{
+        std::cout << "ID não encontrado!" << std::endl;
+      }
+    } catch(const std::invalid_argument& erro){
+        std::cout << "Erro: " << erro.what() << std::endl;
+    }
 }
