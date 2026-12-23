@@ -21,6 +21,7 @@ void Menu::mostrarOpcoes() const {
   std::cout << "6. Buscar lançamento" << std::endl;
   std::cout << "7. Listar por mês" << std::endl;
   std::cout << "8. Editar lançamento" << std::endl;
+  std::cout << "9. Exportar .csv" << std::endl;
   std::cout << "0. Sair" << std::endl;
   std::cout << "O que deseja fazer? ";
 }
@@ -141,6 +142,9 @@ void Menu::executar(){
     else if(opcao == 8){
         editar();
     }
+    else if(opcao == 9){
+        exportar();
+    }
     else if(opcao == 0){
         std::cout << "Até logo!" << std:: endl;
     }
@@ -239,5 +243,23 @@ void Menu::editar(){
       }
     } catch(const std::invalid_argument& erro){
         std::cout << "Erro: " << erro.what() << std::endl;
+    }
+}
+
+void Menu::exportar() const {
+    std::string nome;
+    std::cout << "Nome do arquivo (ex: lancamentos.csv): ";
+    std::getline(std::cin, nome);
+    if (nome.empty() || nome == _arquivo) {
+        std::cout << "Nome invalido\n";
+        return;
+    }
+    if (nome.size() < 4 || nome.substr(nome.size() - 4) != ".csv") {
+        nome += ".csv";
+    }
+    if (_carteira.exportarCsv(nome)) {
+        std::cout << "Exportado com sucesso para " << nome << "\n";
+    } else {
+        std::cout << "Nao foi possivel criar " << nome << "\n";
     }
 }

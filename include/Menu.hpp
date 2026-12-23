@@ -18,6 +18,7 @@ class Menu {
   void listarPorMes() const;
   void editar();
   std::unique_ptr<Transacao> lerLancamento(bool ehReceita) const;
+  void exportar() const;
  public:
   Menu(Carteira& carteira, const std::string& arquivo);
   void executar();

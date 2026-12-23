@@ -192,6 +192,7 @@ bool Carteira::exportarCsv(const std::string& caminho) const{
     if(!arquivo.is_open()){
         return false;
     }
+    arquivo << "\xEF\xBB\xBF";
     arquivo << "Tipo;Data;Descricao;Categoria;Valor\n";
     for(const auto& t : _transacoes){
         std::string tipo = (t-> impacto() > 0) ? "Receita" : "Despesa";
