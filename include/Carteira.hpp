@@ -3,6 +3,7 @@
 #include <vector>
 #include <memory>
 #include <string>
+#include <map>
 #include "Transacao.hpp"
 
 
@@ -23,6 +24,7 @@ class Carteira {
     std::vector<const Transacao*> filtrarPorMes(const std::string& mes) const;
     bool salvar(const std::string& caminho) const;
     bool carregar(const std::string& caminho);
+    std::map<std::string, long long> gastoPorCategoria(const std::string& mes) const;
 };
 
 

@@ -154,3 +154,14 @@ std::vector<const Transacao*> Carteira:: filtrarPorMes(const std::string& mes) c
     }
     return resultado;
 }
+
+
+std::map<std::string, long long> Carteira::gastoPorCategoria(const std::string& mes) const {
+    std::map<std::string, long long> totais;
+    for (const auto& t : _transacoes) {
+        if (t->getData().substr(0, 7) == mes && t->impacto() < 0) {
+            totais[t->getCategoria()] += t->getCentavos();
+        }
+    }
+    return totais;
+}
