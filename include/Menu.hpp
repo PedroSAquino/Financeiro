@@ -2,6 +2,7 @@
 #define MENU_HPP
 #include "Carteira.hpp"
 #include <string>
+#include <memory>
 
 class Menu {
  private:
@@ -15,6 +16,8 @@ class Menu {
   void buscar() const;
   void resumo() const;
   void listarPorMes() const;
+  void editar();
+  std::unique_ptr<Transacao> lerLancamento(bool ehReceita) const;
  public:
   Menu(Carteira& carteira, const std::string& arquivo);
   void executar();

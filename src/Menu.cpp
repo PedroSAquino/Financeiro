@@ -39,29 +39,14 @@ void Menu::listar() const {
 }
 
 void Menu::adicionar(bool ehReceita) {
-    std::string descricao, categoria, textoValor, textoData;
-    std::cout << "Descricao: ";
-    std::getline(std::cin, descricao);
-    std::cout << "Categoria: ";
-    std::getline(std::cin, categoria);
-    std::cout << "Valor (ex: 180,50): ";
-    std::getline(std::cin, textoValor);
-    std::cout << "Data (DD/MM/AAAA): ";
-    std::getline(std::cin, textoData);
     try {
-        long long centavos = converterValor(textoValor);  
-        std::string data = converterData(textoData);  
-        if (ehReceita) {
-            _carteira.adicionar(std::make_unique<Receita>(data, descricao, categoria, centavos));
-        } else {
-            _carteira.adicionar(std::make_unique<Despesa>(data, descricao, categoria, centavos));
-        }
+        _carteira.adicionar(lerLancamento(ehReceita));
         if (!_carteira.salvar(_arquivo)) {
-             std::cout << "Aviso: nao foi possivel salvar em " << _arquivo << "\n";
+            std::cout << "Aviso: nao foi possivel salvar em " << _arquivo << "\n";
         }
         std::cout << "Lancamento adicionado!\n";
     } catch (const std::invalid_argument& erro) {
-        std::cout << "Erro: " << erro.what() << "\n";   
+        std::cout << "Erro: " << erro.what() << "\n";
     }
 }
 
@@ -190,4 +175,24 @@ void Menu::listarPorMes() const{
  } catch(const std::invalid_argument& erro) {
     std::cout << "Erro: " << erro.what() << std::endl;
  }
+}
+
+std::unique_ptr<Transacao> Menu::lerLancamento(bool ehReceita) const {
+    std::string descricao, categoria, textoValor, textoData;
+    std::cout << "Descricao: ";
+    std::getline(std::cin, descricao);
+    std::cout << "Categoria: ";
+    std::getline(std::cin, categoria);
+    std::cout << "Valor (ex: 180,50): ";
+    std::getline(std::cin, textoValor);
+    std::cout << "Data (DD/MM/AAAA): ";
+    std::getline(std::cin, textoData);
+
+    long long centavos = converterValor(textoValor);
+    std::string data = converterData(textoData);
+
+    if (ehReceita) {
+        return std::make_unique<Receita>(data, descricao, categoria, centavos);
+    }
+    return std::make_unique<Despesa>(data, descricao, categoria, centavos);
 }
