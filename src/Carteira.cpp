@@ -165,3 +165,14 @@ std::map<std::string, long long> Carteira::gastoPorCategoria(const std::string& 
     }
     return totais;
 }
+
+bool Carteira::editar(int id, std::unique_ptr<Transacao> nova){
+    for(auto& t: _transacoes){
+        if(t->getId() == id){
+            nova -> setId(id);
+            t = std::move(nova);
+            return true;  
+        }
+    }
+    return false;
+}
