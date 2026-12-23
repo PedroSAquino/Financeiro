@@ -26,6 +26,7 @@ class Carteira {
     bool carregar(const std::string& caminho);
     std::map<std::string, long long> gastoPorCategoria(const std::string& mes) const;
     bool editar(int id, std::unique_ptr<Transacao> nova);
+    bool exportarCsv(const std::string& caminho) const;
 };
 
 

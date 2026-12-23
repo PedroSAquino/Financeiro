@@ -2,9 +2,18 @@
 #include <utility>
 #include <fstream>
 #include <memory>
+#include <cctype>
 #include <sstream>
 #include "Receita.hpp"
 #include "Despesa.hpp"
+#include "Formatacao.hpp"
+
+static std::string minusculas(std::string texto) {
+    for (char& c : texto) {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));   // 1) a funcao que converte uma letra para minuscula
+    }
+    return texto;
+}
 
 Carteira::Carteira() : _proximoId(1) {}
 
@@ -135,9 +144,10 @@ bool Carteira::carregar(const std::string& caminho) {
 
 std::vector<const Transacao*> Carteira::buscar(const std::string& texto) const {
     std::vector<const Transacao*> resultado;
+    std::string procurado = minusculas(texto);
     for (const auto& t : _transacoes) {
-        bool naDescricao = t->getDescricao().find(texto) != std::string::npos;
-        bool naCategoria = t->getCategoria().find(texto) != std::string::npos;
+        bool naDescricao = minusculas(t->getDescricao()).find(procurado) != std::string::npos;
+        bool naCategoria = minusculas(t->getCategoria()).find(procurado) != std::string::npos;
         if (naDescricao || naCategoria) {
             resultado.push_back(t.get());
         }
@@ -175,4 +185,18 @@ bool Carteira::editar(int id, std::unique_ptr<Transacao> nova){
         }
     }
     return false;
+}
+
+bool Carteira::exportarCsv(const std::string& caminho) const{
+    std::ofstream arquivo(caminho);
+    if(!arquivo.is_open()){
+        return false;
+    }
+    arquivo << "Tipo;Data;Descricao;Categoria;Valor\n";
+    for(const auto& t : _transacoes){
+        std::string tipo = (t-> impacto() > 0) ? "Receita" : "Despesa";
+        arquivo << tipo << ';' << t->getData() << ';' << t-> getDescricao()
+                << ';' << t->getCategoria() << ';' << formatarCentavos(t->impacto()) << '\n';
+    }
+    return true;
 }
