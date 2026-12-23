@@ -18,6 +18,11 @@ Transacao::Transacao(const std::string& data, const std::string& descricao, cons
       if (!std::isdigit(static_cast<unsigned char>(data[i]))) {
         throw std::invalid_argument("A data deve seguir o formato AAAA-MM-DD");
     }
+    int mes = std::stoi(data.substr(5, 2));
+    int dia = std::stoi(data.substr(8, 2));
+    if (mes < 1 || mes > 12 || dia < 1 || dia > 31) {   
+        throw std::invalid_argument("Data invalida");
+    }
     }
     if(descricao.find(';') != std::string::npos || categoria.find(';') != std::string::npos){
         throw std::invalid_argument("Não use ponto e vírgula (;) no texto"); 
