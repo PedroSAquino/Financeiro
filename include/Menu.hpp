@@ -20,6 +20,7 @@ class Menu {
   std::unique_ptr<Transacao> lerLancamento(bool ehReceita) const;
   void exportar() const;
   void backup() const;
+  void restaurar();
  public:
   Menu(Carteira& carteira, const std::string& arquivo);
   void executar();

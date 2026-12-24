@@ -23,6 +23,7 @@ void Menu::mostrarOpcoes() const {
   std::cout << "8. Editar lançamento" << std::endl;
   std::cout << "9. Exportar .csv" << std::endl;
   std::cout << "10.Backup" << std::endl;
+  std::cout << "11.Restaurar backup" << std::endl;
   std::cout << "0. Sair" << std::endl;
   std::cout << "O que deseja fazer? ";
 }
@@ -148,6 +149,9 @@ void Menu::executar(){
     }
     else if(opcao == 10){
         backup();
+    }
+    else if(opcao == 11){
+        restaurar();
     }
     else if(opcao == 0){
         std::cout << "Até logo!" << std:: endl;
@@ -284,4 +288,35 @@ void Menu::backup() const {
     } else {
         std::cout << "Não foi possível criar " << nome << std::endl;
     }
+}
+
+void Menu::restaurar() {
+    std::string nome;
+    std::cout << "Nome do backup (ex:copia1): ";
+    std::getline(std::cin, nome);
+    if(nome.empty()){
+        std::cout << "Nome inválido!" << std::endl;
+        return;
+    }
+    if(nome.size() < 4 || nome.substr(nome.size() - 4) != ".bak"){
+        nome += ".bak";
+    }
+    Carteira temporaria;
+    if(!temporaria.carregar(nome)){
+        std::cout << "Não foi possível ler " << nome << ". Nada foi alterado \n";
+        return;
+    }
+    std::cout << "Isso substitui os dados por: " << temporaria.transacoes().size()
+              << " lançamentos. Deseja continuar? (S/N)";
+    std::string resposta;
+    std::getline(std::cin, resposta);
+    if(resposta != "s" && resposta != "S"){
+        std::cout << "Cancelado \n";
+        return;
+    }
+    _carteira = std::move(temporaria);
+    if(!_carteira.salvar(_arquivo)){
+        std::cout << "Aviso: Não foi possível salvar em " << _arquivo << std::endl;
+    }
+    std::cout << "Backup restaurado!" << std::endl;
 }
