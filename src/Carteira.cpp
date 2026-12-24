@@ -201,3 +201,15 @@ bool Carteira::exportarCsv(const std::string& caminho) const{
     }
     return true;
 }
+
+std::string Carteira::serializar() const {
+    std::ostringstream saida;
+    for (const auto& t : _transacoes) {
+        char tipo = (t->impacto() > 0) ? 'R' : 'D';
+        saida << tipo << ';' << t->getData() << ';'
+              << t->getDescricao() << ';'          
+              << t->getCategoria() << ';'        
+              << t->getCentavos() << '\n';        
+    }
+    return saida.str();                   
+}
