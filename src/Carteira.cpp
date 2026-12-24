@@ -97,16 +97,13 @@ const std::vector<std::unique_ptr<Transacao>>& Carteira::transacoes() const {
     return _transacoes;
 }
 
-bool Carteira:: salvar(const std::string& caminho) const{
-  std::ofstream arquivo(caminho);
-  if(!arquivo.is_open()){
-    return false;
-  }
-  for(const auto& t: _transacoes){
-    char tipo = (t->impacto() > 0) ? 'R' : 'D';
-    arquivo << tipo << ";" << t->getData() << ";" << t->getDescricao() << ";" << t-> getCategoria() << ";" << t-> getCentavos() << '\n';
-  }
-  return true;
+bool Carteira::salvar(const std::string& caminho) const {
+    std::ofstream arquivo(caminho);
+    if (!arquivo.is_open()) {
+        return false;
+    }
+    arquivo << serializar();
+    return true;
 }
 
 bool Carteira::carregar(const std::string& caminho) {
@@ -114,32 +111,9 @@ bool Carteira::carregar(const std::string& caminho) {
     if (!arquivo.is_open()) {
         return false;
     }
-    std::string linha;
-    while (std::getline(arquivo, linha)) {                  
-        if (linha.empty()) {
-            continue;
-        }
-        std::istringstream campos(linha);
-        std::string tipo, data, descricao, categoria, centavosTexto;
-        std::getline(campos, tipo, ';');
-        std::getline(campos, data, ';');
-        std::getline(campos, descricao, ';');     
-        std::getline(campos, categoria, ';');      
-        std::getline(campos, centavosTexto);            
-        try {
-            long long centavos = std::stoll(centavosTexto);
-            if (tipo == "R") {
-                adicionar(std::make_unique<Receita>(data, descricao, categoria, centavos));
-            } else if (tipo == "D") {
-                adicionar(std::make_unique<Despesa>(data, descricao, categoria, centavos ));
-            } else {
-                return false;                             
-            }
-        } catch (const std::exception&) {
-            return false;                                 
-        }
-    }
-    return true;
+    std::ostringstream conteudo;
+    conteudo << arquivo.rdbuf();
+    return carregarTexto(conteudo.str());
 }
 
 std::vector<const Transacao*> Carteira::buscar(const std::string& texto) const {
@@ -242,4 +216,4 @@ bool Carteira::carregarTexto(const std::string& texto) {
         }
     }
     return true;
-}
+}   
