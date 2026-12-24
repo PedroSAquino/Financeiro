@@ -22,6 +22,7 @@ void Menu::mostrarOpcoes() const {
   std::cout << "7. Listar por mês" << std::endl;
   std::cout << "8. Editar lançamento" << std::endl;
   std::cout << "9. Exportar .csv" << std::endl;
+  std::cout << "10.Backup" << std::endl;
   std::cout << "0. Sair" << std::endl;
   std::cout << "O que deseja fazer? ";
 }
@@ -145,6 +146,9 @@ void Menu::executar(){
     else if(opcao == 9){
         exportar();
     }
+    else if(opcao == 10){
+        backup();
+    }
     else if(opcao == 0){
         std::cout << "Até logo!" << std:: endl;
     }
@@ -261,5 +265,23 @@ void Menu::exportar() const {
         std::cout << "Exportado com sucesso para " << nome << "\n";
     } else {
         std::cout << "Nao foi possivel criar " << nome << "\n";
+    }
+}
+
+void Menu::backup() const {
+    std::string nome;
+    std::cout << "Nome do backup (ex: copia1): ";
+    std::getline (std::cin, nome);
+    if(nome.empty() || nome == _arquivo){
+        std::cout << "Nome inválido!" << std::endl;
+        return;
+    }
+    if(nome.size() < 4 || nome.substr(nome.size() - 4) != ".bak"){
+        nome += ".bak";
+    }
+    if(_carteira.salvar(nome)){
+        std::cout << "Backup realizado com sucesso para " << nome << std::endl;
+    } else {
+        std::cout << "Não foi possível criar " << nome << std::endl;
     }
 }
