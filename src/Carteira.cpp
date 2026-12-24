@@ -213,3 +213,33 @@ std::string Carteira::serializar() const {
     }
     return saida.str();                   
 }
+
+bool Carteira::carregarTexto(const std::string& texto) {
+    std::istringstream entrada(texto);                   
+    std::string linha;
+    while (std::getline(entrada, linha)) {                   // 2) lê as linhas de qual fonte?
+        if (linha.empty()) {
+            continue;
+        }
+        std::istringstream campos(linha);
+        std::string tipo, data, descricao, categoria, centavosTexto;
+        std::getline(campos, tipo, ';');
+        std::getline(campos, data, ';');
+        std::getline(campos, descricao, ';');
+        std::getline(campos, categoria, ';');
+        std::getline(campos, centavosTexto);
+        try {
+            long long centavos = std::stoll(centavosTexto);
+            if (tipo == "R") {
+                adicionar(std::make_unique<Receita>(data, descricao, categoria, centavos));
+            } else if (tipo == "D") {
+                adicionar(std::make_unique<Despesa>(data, descricao, categoria, centavos));
+            } else {
+                return false;
+            }
+        } catch (const std::exception&) {
+            return false;
+        }
+    }
+    return true;
+}

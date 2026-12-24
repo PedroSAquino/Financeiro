@@ -28,6 +28,7 @@ class Carteira {
     bool editar(int id, std::unique_ptr<Transacao> nova);
     bool exportarCsv(const std::string& caminho) const;
     std::string serializar() const;
+    bool carregarTexto(const std::string& texto); 
 };
 
 
