@@ -26,6 +26,9 @@ Menu de console com:
 6. Buscar lançamentos por descrição ou categoria
 7. Listar os lançamentos de um mês
 8. Editar um lançamento
+9. Exportar os lançamentos para CSV (abre no Excel)
+10. Fazer backup dos dados em um arquivo `.bak`
+11. Restaurar um backup (se o arquivo estiver quebrado, nada é alterado)
 
 Os dados são salvos automaticamente em `dados.txt` e carregados ao abrir o programa. Se o arquivo estiver corrompido, o programa avisa e não o sobrescreve.
 
@@ -45,7 +48,7 @@ docs/      diagramas e documentação
 - [x] Versão 1a: núcleo em C++ com menu de console e dados salvos em arquivo
 - [ ] Versão 1b: interface web com gráficos mensal e acumulado
 - [x] Versão 2: busca, filtro por mês, gastos por categoria e edição
-- [ ] Versão 3: backup e exportação em CSV
+- [x] Versão 3: backup e exportação em CSV
 - [ ] Versão 4: lançamentos recorrentes e parcelas
 - [ ] Versão 5: metas e objetivo de economia
 - [ ] Versão 6: tema escuro e uso offline
@@ -62,3 +65,18 @@ g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o financeiro
 ```
 
 No Windows (PowerShell), use `.\financeiro`. Se os acentos aparecerem errados no terminal, rode `chcp 65001` antes.
+
+Formatos aceitos nas entradas do menu:
+
+- Valor: `180,50`, `180.5` ou `180`
+- Data: `DD/MM/AAAA`
+- Mês: `MM/AAAA`
+
+Descrição e categoria não podem conter o caractere `;`, que é usado como separador no arquivo de dados.
+
+Arquivos de backup terminam em `.bak` e arquivos exportados em `.csv`. Nenhum deles é enviado ao GitHub.
+
+## Autor
+
+Pedro Silva de Aquino  
+[github.com/PedroSAquino](https://github.com/PedroSAquino)
