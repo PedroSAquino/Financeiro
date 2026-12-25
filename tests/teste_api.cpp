@@ -10,6 +10,10 @@ int main() {
     std::cout << api.listarJson() << "\n";
     std::cout << "[" << api.remover(1) << "]\n";     
     std::cout << "[" << api.remover(99) << "]\n";    
-    std::cout << api.listarJson() << "\n";           
+    std::cout << api.listarJson() << "\n"; 
+    std::cout << "[" << api.editar(2, false, "Mercado", "Alimentacao", "200,00", "08/12/2026") << "]\n";   // esperado: []
+    std::cout << "[" << api.editar(99, false, "X", "Y", "10,00", "08/12/2026") << "]\n";                 // esperado: [Id nao encontrado]
+    std::cout << "[" << api.editar(2, false, "Mercado", "Alimentacao", "abc", "08/12/2026") << "]\n";    // esperado: [Digite o valor no formato: 180,50]
+    std::cout << api.listarJson() << "\n";                                                              // o id 2 deve ter centavos -20000          
     return 0;
 }

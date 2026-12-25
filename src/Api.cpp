@@ -70,3 +70,24 @@ std::string Api::remover(int id){
         return "Id não encontrado";
     }
 }
+
+std::string Api::editar(int id, bool ehReceita, const std::string& descricao,
+                        const std::string& categoria, const std::string& valor,
+                        const std::string& data) {
+    try {
+        long long centavos = converterValor(valor);                
+        std::string dataInterna = converterData(data);         
+        std::unique_ptr<Transacao> nova;
+        if (ehReceita) {
+            nova = std::make_unique<Receita>(dataInterna, descricao, categoria, centavos);   
+        } else {
+            nova = std::make_unique<Despesa>(dataInterna, descricao, categoria, centavos);  
+        }
+        if (_carteira.editar(id, std::move(nova))) {        
+            return "";
+        }
+        return "Id nao encontrado";
+    } catch (const std::invalid_argument& erro) {
+        return erro.what();                            
+    }
+}
