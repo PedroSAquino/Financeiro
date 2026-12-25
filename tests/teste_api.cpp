@@ -8,5 +8,8 @@ int main() {
     std::cout << "[" << api.adicionar(false, "Mercado", "Alimentacao", "180,50", "08/12/2026") << "]\n";
     std::cout << api.saldo() << "\n";
     std::cout << api.listarJson() << "\n";
+    std::cout << "[" << api.remover(1) << "]\n";     
+    std::cout << "[" << api.remover(99) << "]\n";    
+    std::cout << api.listarJson() << "\n";           
     return 0;
 }

@@ -61,3 +61,12 @@ std::string Api::listarJson() const {
     saida << "]";
     return saida.str();
 }
+
+std::string Api::remover(int id){
+    if(_carteira.remover(id)){
+        return "";
+    }
+    else{
+        return "Id não encontrado";
+    }
+}

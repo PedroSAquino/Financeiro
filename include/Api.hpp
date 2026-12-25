@@ -10,6 +10,7 @@ class Api {
   std::string adicionar(bool ehReceita, const std::string& descricao, const std::string& categoria, const std::string& valor, const std::string& data);
   std::string saldo() const;  
   std::string listarJson() const;   
+  std::string remover(int id);
 };
 
 
