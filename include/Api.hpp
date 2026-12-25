@@ -8,7 +8,8 @@ class Api {
   Carteira _carteira;
  public:
   std::string adicionar(bool ehReceita, const std::string& descricao, const std::string& categoria, const std::string& valor, const std::string& data);
-  std::string saldo() const;     
+  std::string saldo() const;  
+  std::string listarJson() const;   
 };
 
 
