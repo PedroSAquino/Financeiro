@@ -1,0 +1,16 @@
+#ifndef API_HPP
+#define API_HPP
+#include <string>
+#include "Carteira.hpp"
+
+class Api {
+ private:
+  Carteira _carteira;
+ public:
+  std::string adicionar(bool ehReceita, const std::string& descricao, const std::string& categoria, const std::string& valor, const std::string& data);
+  std::string saldo() const;     
+};
+
+
+
+#endif
