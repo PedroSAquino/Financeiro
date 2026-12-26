@@ -1,6 +1,7 @@
 #include <memory>
 #include <stdexcept>
 #include <sstream>
+#include <vector>
 #include "Api.hpp"
 #include "Entrada.hpp"
 #include "Formatacao.hpp"  
@@ -18,6 +19,29 @@ static std::string escaparJson(const std::string& texto){
     return resultado;
 }
 
+static std::string listaParaJson(const std::vector<const Transacao*>& lista){
+    std::ostringstream saida;
+    saida << "[";
+    bool primeiro = true;
+    for (const Transacao* t : lista) {
+        if (!primeiro) {
+            saida << ",";
+        }
+        primeiro = false;
+
+        char tipo = (t->impacto() > 0) ? 'R' : 'D';
+        saida << "{\"id\":" << t->getId()
+              << ",\"tipo\":\"" << tipo << "\""
+              << ",\"data\":\"" << t->getData() << "\""
+              << ",\"descricao\":\"" << escaparJson(t->getDescricao()) << "\""
+              << ",\"categoria\":\"" << escaparJson(t->getCategoria()) << "\""
+              << ",\"centavos\":" << t->impacto()
+              << ",\"valor\":\"" << formatarCentavos(t->impacto()) << "\""
+              << "}";
+    }
+    saida << "]";
+    return saida.str();
+}
 
 std::string Api::adicionar(bool ehReceita, const std::string& descricao, const std::string& categoria, const std::string& valor, const std::string& data){
     try{
@@ -39,27 +63,11 @@ std::string Api::saldo() const {
 }
 
 std::string Api::listarJson() const {
-    std::ostringstream saida;
-    saida << "[";
-    bool primeiro = true;
+    std::vector<const Transacao*> todos;
     for (const auto& t : _carteira.transacoes()) {
-        if (!primeiro) {
-            saida << ",";
-        }
-        primeiro = false;
-
-        char tipo = (t->impacto() > 0) ? 'R' : 'D';
-        saida << "{\"id\":" << t->getId()
-              << ",\"tipo\":\"" << tipo << "\""
-              << ",\"data\":\"" << t->getData() << "\""
-              << ",\"descricao\":\"" << escaparJson(t->getDescricao()) << "\""
-              << ",\"categoria\":\"" << escaparJson(t->getCategoria()) << "\""
-              << ",\"centavos\":" << t->impacto()
-              << ",\"valor\":\"" << formatarCentavos(t->impacto()) << "\""
-              << "}";
+        todos.push_back(t.get());
     }
-    saida << "]";
-    return saida.str();
+    return listaParaJson(todos);
 }
 
 std::string Api::remover(int id){
