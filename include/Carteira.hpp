@@ -29,6 +29,7 @@ class Carteira {
     bool exportarCsv(const std::string& caminho) const;
     std::string serializar() const;
     bool carregarTexto(const std::string& texto); 
+    std::string csv() const;
 };
 
 

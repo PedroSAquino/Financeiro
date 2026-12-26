@@ -155,3 +155,7 @@ std::string Api::importarDados(const std::string& texto) {
     _carteira = std::move(temporaria);            
     return "";
 }
+
+std::string Api::exportarCsv() const {
+    return _carteira.csv();
+}

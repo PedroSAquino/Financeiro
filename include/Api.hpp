@@ -17,6 +17,7 @@ class Api {
   std::string filtrarJson(const std::string& texto) const;
   std::string exportarDados() const;
   std::string importarDados(const std::string& texto);
+  std::string exportarCsv() const;
 };
 
 

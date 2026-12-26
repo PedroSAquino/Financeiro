@@ -161,18 +161,13 @@ bool Carteira::editar(int id, std::unique_ptr<Transacao> nova){
     return false;
 }
 
-bool Carteira::exportarCsv(const std::string& caminho) const{
+bool Carteira::exportarCsv(const std::string& caminho) const {
     std::ofstream arquivo(caminho);
-    if(!arquivo.is_open()){
+    if (!arquivo.is_open()) {
         return false;
     }
     arquivo << "\xEF\xBB\xBF";
-    arquivo << "Tipo;Data;Descricao;Categoria;Valor\n";
-    for(const auto& t : _transacoes){
-        std::string tipo = (t-> impacto() > 0) ? "Receita" : "Despesa";
-        arquivo << tipo << ';' << t->getData() << ';' << t-> getDescricao()
-                << ';' << t->getCategoria() << ';' << formatarCentavos(t->impacto()) << '\n';
-    }
+    arquivo << csv();
     return true;
 }
 
@@ -217,3 +212,16 @@ bool Carteira::carregarTexto(const std::string& texto) {
     }
     return true;
 }   
+
+std::string Carteira::csv() const {
+    std::ostringstream saida;
+    saida << "Tipo;Data;Descricao;Categoria;Valor\n";
+    for (const auto& t : _transacoes) {
+        std::string tipo = (t->impacto() > 0) ? "Receita" : "Despesa";
+        saida << tipo << ';' << t->getData() << ';'
+              << t->getDescricao() << ';'
+              << t->getCategoria() << ';'
+              << formatarCentavos(t->impacto()) << '\n';
+    }
+    return saida.str();
+}

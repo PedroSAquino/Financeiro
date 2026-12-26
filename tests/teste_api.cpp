@@ -32,6 +32,7 @@ int main() {
     c.adicionar(true, "Salario", "Trabalho", "3000,00", "05/12/2026");
     c.adicionar(false, "Mercado", "Alimentacao", "180,50", "08/12/2026");
     std::string dados = c.exportarDados();
+    std::cout << c.exportarCsv();
     std::cout << dados;
 
     Api d;
