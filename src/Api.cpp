@@ -130,3 +130,15 @@ std::string Api::resumoJson(const std::string& mes) const {
         return std::string("{\"erro\":\"") + escaparJson(erro.what()) + "\"}";
     }
 }
+std::string Api::buscarJson(const std::string& texto) const{
+ return listaParaJson(_carteira.buscar(texto));
+}
+
+std::string Api::filtrarJson(const std::string& mes) const {
+    try {
+        std::string chave = converterMes(mes);                                  
+        return listaParaJson(_carteira.filtrarPorMes(chave));       
+    } catch (const std::invalid_argument& erro) {
+        return std::string("{\"erro\":\"") + escaparJson(erro.what()) + "\"}";
+    }
+}

@@ -13,6 +13,8 @@ class Api {
   std::string remover(int id);
   std::string editar(int id, bool ehReceita, const std::string& descricao, const std::string& categoria, const std::string& valor, const std::string& data);
   std::string resumoJson(const std::string& mes) const;
+  std::string buscarJson(const std::string& texto) const;
+  std::string filtrarJson(const std::string& texto) const;
 };
 
 

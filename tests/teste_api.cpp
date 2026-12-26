@@ -22,6 +22,10 @@ int main() {
     b.adicionar(false, "Mercado", "Alimentacao", "180,50", "08/12/2026");
     b.adicionar(false, "Aluguel", "Moradia", "1500,00", "10/12/2026");
     std::cout << b.resumoJson("12/2026") << "\n";
-    std::cout << b.resumoJson("abc") << "\n";    
+    std::cout << b.resumoJson("abc") << "\n";
+    std::cout << b.buscarJson("merc") << "\n";
+    std::cout << b.buscarJson("xyz") << "\n";
+    std::cout << b.filtrarJson("11/2026") << "\n";
+    std::cout << b.filtrarJson("abc") << "\n";    
     return 0;
 }
