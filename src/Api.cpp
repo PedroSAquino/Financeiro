@@ -91,3 +91,34 @@ std::string Api::editar(int id, bool ehReceita, const std::string& descricao,
         return erro.what();                            
     }
 }
+
+std::string Api::resumoJson(const std::string& mes) const {
+    try {
+        std::string chave = converterMes(mes);
+        long long receitas  = _carteira.totalReceitas(chave);
+        long long despesas  = _carteira.totalDespesas(chave);
+        long long acumulado = _carteira.acumuladoAte(chave);
+        long long saldo     = _carteira.saldo();
+        auto porCategoria   = _carteira.gastoPorCategoria(chave);
+        std::ostringstream saida;
+        saida << "{\"receitas\":" << receitas
+              << ",\"despesas\":" << despesas
+              << ",\"resultado\":" << (receitas - despesas)
+              << ",\"acumulado\":" << acumulado
+              << ",\"saldo\":" << saldo
+              << ",\"categorias\":[";
+        bool primeiro = true;
+        for (const auto& par : porCategoria) {
+            if (!primeiro) {
+                saida << ",";
+            }
+            primeiro = false;
+            saida << "{\"categoria\":\"" << escaparJson(par.first)
+                  << "\",\"centavos\":" << par.second << "}";
+        }
+        saida << "]}";
+        return saida.str();
+    } catch (const std::invalid_argument& erro) {
+        return std::string("{\"erro\":\"") + escaparJson(erro.what()) + "\"}";
+    }
+}

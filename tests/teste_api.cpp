@@ -14,6 +14,14 @@ int main() {
     std::cout << "[" << api.editar(2, false, "Mercado", "Alimentacao", "200,00", "08/12/2026") << "]\n";   // esperado: []
     std::cout << "[" << api.editar(99, false, "X", "Y", "10,00", "08/12/2026") << "]\n";                 // esperado: [Id nao encontrado]
     std::cout << "[" << api.editar(2, false, "Mercado", "Alimentacao", "abc", "08/12/2026") << "]\n";    // esperado: [Digite o valor no formato: 180,50]
-    std::cout << api.listarJson() << "\n";                                                              // o id 2 deve ter centavos -20000          
+    std::cout << api.listarJson() << "\n";   
+    
+    Api b;
+    b.adicionar(true, "Bonus", "Trabalho", "100,00", "10/11/2026");
+    b.adicionar(true, "Salario", "Trabalho", "3000,00", "05/12/2026");
+    b.adicionar(false, "Mercado", "Alimentacao", "180,50", "08/12/2026");
+    b.adicionar(false, "Aluguel", "Moradia", "1500,00", "10/12/2026");
+    std::cout << b.resumoJson("12/2026") << "\n";
+    std::cout << b.resumoJson("abc") << "\n";    
     return 0;
 }
