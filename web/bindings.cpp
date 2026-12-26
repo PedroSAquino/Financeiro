@@ -1,0 +1,20 @@
+#include <emscripten/bind.h>
+#include "Api.hpp"
+
+using namespace emscripten;
+
+EMSCRIPTEN_BINDINGS(financeiro) {
+    class_<Api>("Api")                             
+        .constructor<>()
+        .function("adicionar", &Api::adicionar)
+        .function("editar", &Api::editar)              
+        .function("remover", &Api::remover)
+        .function("saldo", &Api::saldo)
+        .function("listarJson", &Api::listarJson)
+        .function("resumoJson", &Api::resumoJson)
+        .function("buscarJson", &Api::buscarJson)
+        .function("filtrarJson", &Api::filtrarJson)
+        .function("exportarDados", &Api::exportarDados)
+        .function("importarDados", &Api::importarDados)
+        .function("exportarCsv", &Api::exportarCsv);
+}
