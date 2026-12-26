@@ -15,6 +15,8 @@ class Api {
   std::string resumoJson(const std::string& mes) const;
   std::string buscarJson(const std::string& texto) const;
   std::string filtrarJson(const std::string& texto) const;
+  std::string exportarDados() const;
+  std::string importarDados(const std::string& texto);
 };
 
 

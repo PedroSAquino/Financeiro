@@ -142,3 +142,16 @@ std::string Api::filtrarJson(const std::string& mes) const {
         return std::string("{\"erro\":\"") + escaparJson(erro.what()) + "\"}";
     }
 }
+
+std::string Api::exportarDados() const{
+    return _carteira.serializar();
+}
+
+std::string Api::importarDados(const std::string& texto) {
+    Carteira temporaria;
+    if (!temporaria.carregarTexto(texto)) {              
+        return "Dados inválidos";
+    }
+    _carteira = std::move(temporaria);            
+    return "";
+}

@@ -26,6 +26,18 @@ int main() {
     std::cout << b.buscarJson("merc") << "\n";
     std::cout << b.buscarJson("xyz") << "\n";
     std::cout << b.filtrarJson("11/2026") << "\n";
-    std::cout << b.filtrarJson("abc") << "\n";    
+    std::cout << b.filtrarJson("abc") << "\n"; 
+    
+    Api c;
+    c.adicionar(true, "Salario", "Trabalho", "3000,00", "05/12/2026");
+    c.adicionar(false, "Mercado", "Alimentacao", "180,50", "08/12/2026");
+    std::string dados = c.exportarDados();
+    std::cout << dados;
+
+    Api d;
+    std::cout << "[" << d.importarDados(dados) << "]\n";      
+    std::cout << d.saldo() << "\n";                             
+    std::cout << "[" << d.importarDados("X;2026-12-05;A;B;100\n") << "]\n";   
+    std::cout << d.saldo() << "\n";                             
     return 0;
 }
