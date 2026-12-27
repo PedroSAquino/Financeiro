@@ -203,3 +203,14 @@ std::string Api::contasJson(const std::string& mes) const {
         return std::string("{\"erro\":\"") + escaparJson(e.what()) + "\"}";
     }
 }
+
+std::string Api::exportarContas() const {
+    return _contasFixas.serializar();
+}
+
+std::string Api::importarContas(const std::string& texto) {
+    if (!_contasFixas.carregarTexto(texto)) {
+        return "Dados inválidos";
+    }
+    return "";
+}

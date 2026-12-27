@@ -24,6 +24,8 @@ class Api {
   std::string removerConta(const std::string& nome);
   std::string marcarConta(const std::string& conta, const std::string& mes, bool paga);
   std::string contasJson(const std::string& mes) const;
+  std::string exportarContas() const;
+  std::string importarContas(const std::string& texto);
 };
 
 
