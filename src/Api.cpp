@@ -185,3 +185,21 @@ std::string Api::marcarConta(const std::string& conta, const std::string& mes, b
         return e.what();
     }
 }
+
+std::string Api::contasJson(const std::string& mes) const {
+    try {
+        std::string m = converterMes(mes);
+        std::string json = "[";
+        bool primeiro = true;
+        for (const auto& nome : _contasFixas.contas()) {
+            if (!primeiro) json += ",";
+            primeiro = false;
+            json += "{\"nome\":\"" + escaparJson(nome) + "\",\"paga\":"
+                  + (_contasFixas.estaPaga(nome, m) ? "true" : "false") + "}";
+        }
+        json += "]";
+        return json;
+    } catch (const std::invalid_argument& e) {
+        return std::string("{\"erro\":\"") + escaparJson(e.what()) + "\"}";
+    }
+}
