@@ -27,6 +27,14 @@ bool ContasFixas::removerConta(const std::string& nome){
     return false;
  }
  _contas.erase(it);
+ const std::string prefixo = nome + ";";
+ for (auto p = _pagas.begin(); p != _pagas.end(); ) {
+    if (p->compare(0, prefixo.size(), prefixo) == 0) {
+        p = _pagas.erase(p);
+    } else {
+        ++p;
+    }
+    }
  return true;
 } 
 
