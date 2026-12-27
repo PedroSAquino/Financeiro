@@ -1,6 +1,7 @@
 #include "ContasFixas.hpp"
 #include <algorithm>
 #include <stdexcept>
+#include <sstream>
 
 static std::string chave(const std::string& conta, const std::string& mes){
     return conta + ";" + mes;
@@ -46,4 +47,42 @@ void ContasFixas:: marcar(const std::string& conta, const std::string& mes, bool
 
 bool ContasFixas::estaPaga(const std::string& conta, const std::string& mes) const{
     return _pagas.count(chave(conta, mes)) > 0;
+}
+
+std::string ContasFixas::serializar() const {
+    std::ostringstream saida;
+    for (const auto& nome : _contas) {
+        saida << "C;" << nome << "\n";
+    }
+    for (const auto& item : _pagas) {
+        saida << "P;" << item << "\n";
+    }
+    return saida.str();
+}
+
+bool ContasFixas::carregarTexto(const std::string& texto) {
+    ContasFixas temp;
+    std::istringstream entrada(texto);
+    std::string linha;
+    while (std::getline(entrada, linha)) {
+        if (linha.empty()) continue;
+        if (linha.size() < 3 || linha[1] != ';') return false;
+        char tipo = linha[0];
+        std::string resto = linha.substr(2);
+        try {
+            if (tipo == 'C') {
+                temp.adicionarConta(resto);
+            } else if (tipo == 'P') {
+                size_t pos = resto.find(';');
+                if (pos == std::string::npos) return false;
+                temp.marcar(resto.substr(0, pos), resto.substr(pos + 1), true);
+            } else {
+                return false;
+            }
+        } catch (const std::invalid_argument&) {
+            return false;
+        }
+    }
+    *this = temp;
+    return true;
 }

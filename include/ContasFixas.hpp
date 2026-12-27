@@ -14,6 +14,8 @@ class ContasFixas{
   const std::vector<std::string>& contas() const;
   void marcar(const std::string& conta, const std::string& mes, bool paga);
   bool estaPaga(const std::string& conta, const std::string& mes) const;
+  std::string serializar() const;
+  bool carregarTexto(const std::string& texto);
 };
 
 
