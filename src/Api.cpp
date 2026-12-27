@@ -159,3 +159,29 @@ std::string Api::importarDados(const std::string& texto) {
 std::string Api::exportarCsv() const {
     return _carteira.csv();
 }
+
+std::string Api::adicionarConta(const std::string& nome) {
+    try {
+        _contasFixas.adicionarConta(nome);
+        return "";
+    } catch (const std::invalid_argument& e) {
+        return e.what();
+    }
+}
+
+std::string Api::removerConta(const std::string& nome) {
+    if (!_contasFixas.removerConta(nome)) {
+        return "Conta não encontrada";
+    }
+    return "";
+}
+
+std::string Api::marcarConta(const std::string& conta, const std::string& mes, bool paga) {
+    try {
+        std::string m = converterMes(mes);
+        _contasFixas.marcar(conta, m, paga);
+        return "";
+    } catch (const std::invalid_argument& e) {
+        return e.what();
+    }
+}
