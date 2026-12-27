@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Teste da Api</title>
+</head>
+<body>
+  <h1>Teste da Api</h1>
+  <pre id="saida"></pre>
+
+  <script src="financeiro.js"></script>
+  <script>
+    criarFinanceiro().then(function (modulo) {
+      const api = new modulo.Api();
+      const saida = document.getElementById("saida");
+
+      saida.textContent += "[" + api.adicionar(true, "Salario", "Trabalho", "3000,00", "05/12/2026") + "]\n";
+      saida.textContent += "[" + api.adicionar(false, "Mercado", "Alimentacao", "abc", "08/12/2026") + "]\n";
+      saida.textContent += api.listarJson() + "\n";
+      saida.textContent += api.saldo() + "\n";
+      console.log(api.adicionarConta("Cemig") === "");               // true
+      console.log(api.marcarConta("Cemig", "12/2026", true) === ""); // true
+      console.log(api.contasJson("12/2026"));
+      console.log(api.exportarContas());
+      console.log(api.marcarConta("Luz", "12/2026", true));          // texto do erro
+    });
+  </script>
+</body>
+</html>

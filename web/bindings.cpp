@@ -16,5 +16,11 @@ EMSCRIPTEN_BINDINGS(financeiro) {
         .function("filtrarJson", &Api::filtrarJson)
         .function("exportarDados", &Api::exportarDados)
         .function("importarDados", &Api::importarDados)
-        .function("exportarCsv", &Api::exportarCsv);
+        .function("exportarCsv", &Api::exportarCsv)
+        .function("adicionarConta", &Api::adicionarConta)
+        .function("removerConta", &Api::removerConta)
+        .function("marcarConta", &Api::marcarConta)
+        .function("contasJson", &Api::contasJson)
+        .function("exportarContas", &Api::exportarContas)
+        .function("importarContas", &Api::importarContas);
 }
