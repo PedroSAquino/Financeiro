@@ -28,49 +28,68 @@
   <script>
     let api;
     const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+
     criarFinanceiro().then(modulo => {
       api = new modulo.Api();
       const salvo = localStorage.getItem("Contas");
-      if(salvo){
+      if (salvo) {
         api.importarContas(salvo);
       }
       desenhar();
     });
-    function esc(t) {
-      return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-      function desenhar(){
-        const ano = document.getElementById("ano").value;
-        const thead = document.querySelector("#grade thead");
-        const msg = document.getElementById("msg-contas");
-        const tbody = document.querySelector("#grade tbody");
-        const porMes = [];
-        for(let m = 1; m <= 12; m++){
-          const mm = String(m).padStart(2, "0");
-          porMes.push(JSON.parse(api.contasJson(mm + "/" + ano)));
-        }
-        if(!Array.isArray(porMes[0])){
-          msg.textContent = porMes[0].erro;
-          return;
-        }
-        msg.textContent = "";
-        let cab = "<tr><th>Conta</th>";
-        for (const mes of meses) {
-          cab += "<th>" + mes + "</th>";
-        }
-        thead.innerHTML = cab + "</tr>";
-        let linhas = "";
-        porMes[0].forEach((conta,i) => {
-          linhas += "<tr><td>" + esc(conta.nome) + "</td>";
-          for(let m = 0; m < 12; m++){
-            const marcada = porMes[m][i].paga ? "checked" : "";
-            linhas += "<td><input type = 'checkbox' " + marcada + "></td>";
-          }
-          linhas += "</tr>";
-        });
-        tbody.innerHTML = linhas;
-      }
 
+    function esc(t) {
+      return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function desenhar() {
+      const ano = document.getElementById("ano").value;
+      const thead = document.querySelector("#grade thead");
+      const msg = document.getElementById("msg-contas");
+      const tbody = document.querySelector("#grade tbody");
+      const porMes = [];
+      for (let m = 1; m <= 12; m++) {
+        const mm = String(m).padStart(2, "0");
+        porMes.push(JSON.parse(api.contasJson(mm + "/" + ano)));
+      }
+      if (!Array.isArray(porMes[0])) {
+        msg.textContent = porMes[0].erro;
+        return;
+      }
+      msg.textContent = "";
+      let cab = "<tr><th>Conta</th>";
+      for (const mes of meses) {
+        cab += "<th>" + mes + "</th>";
+      }
+      thead.innerHTML = cab + "</tr>";
+      let linhas = "";
+      porMes[0].forEach((conta, i) => {
+        linhas += "<tr><td>" + esc(conta.nome) + "</td>";
+        for (let m = 0; m < 12; m++) {
+          const marcada = porMes[m][i].paga ? "checked" : "";
+          const mm = String(m + 1).padStart(2, "0");
+          linhas += "<td><input type='checkbox' data-conta=\"" + esc(conta.nome) + "\" data-mes='" + mm + "' " + marcada + "></td>";
+        }
+        linhas += "</tr>";
+      });
+      tbody.innerHTML = linhas;
+    }
+
+    function salvarContas() {
+      localStorage.setItem("Contas", api.exportarContas());
+    }
+
+    document.querySelector("#grade tbody").addEventListener("change", evento => {
+      const caixa = evento.target;
+      const mes = caixa.dataset.mes + "/" + document.getElementById("ano").value;
+      const erro = api.marcarConta(caixa.dataset.conta, mes, caixa.checked);
+      if (erro !== "") {
+        document.getElementById("msg-contas").textContent = erro;
+        caixa.checked = !caixa.checked;
+        return;
+      }
+      salvarContas();
+    });
   </script>
-  </body>
-  </html>
+</body>
+</html>
