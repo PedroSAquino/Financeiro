@@ -15,10 +15,10 @@
       <button type="submit">Adicionar conta</button>
     </form>
 
-    <label>Ano: <input type="___" id="ano" value="2026"></label>
+    <label>Ano: <input type="number" id="ano" value="2026"></label>
     <p id="msg-contas"></p>
 
-    <table id="___">
+    <table id="grade">
       <thead></thead>
       <tbody></tbody>
     </table>
@@ -26,7 +26,51 @@
 
   <script src="financeiro.js"></script>
   <script>
-    // o JavaScript vem nos próximos passos
+    let api;
+    const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
+    criarFinanceiro().then(modulo => {
+      api = new modulo.Api();
+      const salvo = localStorage.getItem("Contas");
+      if(salvo){
+        api.importarContas(salvo);
+      }
+      desenhar();
+    });
+    function esc(t) {
+      return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+      function desenhar(){
+        const ano = document.getElementById("ano").value;
+        const thead = document.querySelector("#grade thead");
+        const msg = document.getElementById("msg-contas");
+        const tbody = document.querySelector("#grade tbody");
+        const porMes = [];
+        for(let m = 1; m <= 12; m++){
+          const mm = String(m).padStart(2, "0");
+          porMes.push(JSON.parse(api.contasJson(mm + "/" + ano)));
+        }
+        if(!Array.isArray(porMes[0])){
+          msg.textContent = porMes[0].erro;
+          return;
+        }
+        msg.textContent = "";
+        let cab = "<tr><th>Conta</th>";
+        for (const mes of meses) {
+          cab += "<th>" + mes + "</th>";
+        }
+        thead.innerHTML = cab + "</tr>";
+        let linhas = "";
+        porMes[0].forEach((conta,i) => {
+          linhas += "<tr><td>" + esc(conta.nome) + "</td>";
+          for(let m = 0; m < 12; m++){
+            const marcada = porMes[m][i].paga ? "checked" : "";
+            linhas += "<td><input type = 'checkbox' " + marcada + "></td>";
+          }
+          linhas += "</tr>";
+        });
+        tbody.innerHTML = linhas;
+      }
+
   </script>
-</body>
-</html>
+  </body>
+  </html>
