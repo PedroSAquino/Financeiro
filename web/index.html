@@ -61,7 +61,7 @@
       for (const mes of meses) {
         cab += "<th>" + mes + "</th>";
       }
-      thead.innerHTML = cab + "</tr>";
+      thead.innerHTML = cab + "<th></th></tr>";
       let linhas = "";
       porMes[0].forEach((conta, i) => {
         linhas += "<tr><td>" + esc(conta.nome) + "</td>";
@@ -70,6 +70,7 @@
           const mm = String(m + 1).padStart(2, "0");
           linhas += "<td><input type='checkbox' data-conta=\"" + esc(conta.nome) + "\" data-mes='" + mm + "' " + marcada + "></td>";
         }
+        linhas += "<td><button type='button' class='remover' data-conta=\"" + esc(conta.nome) + "\">Remover</button></td>";
         linhas += "</tr>";
       });
       tbody.innerHTML = linhas;
@@ -89,6 +90,37 @@
         return;
       }
       salvarContas();
+    });
+
+    document.getElementById("form-conta").addEventListener("submit", evento => {
+      evento.preventDefault();
+      const campo = document.getElementById("nome-conta");
+      const erro = api.adicionarConta(campo.value.trim());
+      if(erro !== ""){
+        document.getElementById("msg-contas").textContent = erro;
+      } else {
+        campo.value = "";
+        salvarContas();
+        desenhar();
+      }
+    });
+
+    document.querySelector("#grade tbody").addEventListener("click", evento => {
+      const botao = evento.target;
+      if (!botao.classList.contains("remover")) {
+        return;
+      }
+      const nome = botao.dataset.conta;
+      if(!confirm("Remover a conta " + nome + " e todas as marcações dela?")){
+        return;
+      }
+      const erro = api.removerConta(nome);
+      if(erro !== ""){
+        document.getElementById("msg-contas").textContent = erro;
+        return;
+      }
+      salvarContas();
+      desenhar();
     });
   </script>
 </body>
