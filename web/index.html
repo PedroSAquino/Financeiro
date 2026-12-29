@@ -24,22 +24,61 @@
     </table>
   </section>
 
+  <section id="lancamentos">
+    <h2>Lançamentos</h2>
+    <p>Saldo: R$ <span id="saldo">0,00</span></p>
+    <form id = "form-lancamento">
+      <select id = "tipo">
+        <option value = "receita">Receita</option>
+        <option value = "despesa">Despesa</option>
+      </select>
+    <input type = "text" id= "descricao" placeholder ="Descrição">
+    <input type = "text" id= "categoria" placeholder = "Categoria">
+    <input type = "text" id = "valor" placeholder = "Valor (ex: 180,50)">
+    <input type = "text" id = "data" placeholder = "Data (DD/MM/AAAA)">
+    <button type = "submit">Adicionar</button>
+    </form>
+    <p id="msg-lanc"></p>
+    <table id = "lista">
+      <thead>
+        <tr><th>Data</th><th>Descricao</th><th>Categoria</th><th>Valor</th><th></th></tr> 
+      </thead>
+      <tbody></tbody>  
+    </table>
+  </section>
+
   <script src="financeiro.js"></script>
   <script>
     let api;
     const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
-    criarFinanceiro().then(modulo => {
+     criarFinanceiro().then(modulo => {
       api = new modulo.Api();
+
       const salvo = localStorage.getItem("Contas");
       if (salvo) {
         api.importarContas(salvo);
       }
+
+      const dados = localStorage.getItem("Dados");
+      if (dados) {
+        const erro = api.importarDados(dados);
+        if (erro !== "") {
+          document.getElementById("msg-lanc").textContent = erro;
+        }
+      }
+
       desenhar();
+      desenharLancamentos();
     });
 
     function esc(t) {
       return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function formatarData(iso){
+      const partes = iso.split("-");
+      return partes[2] + "/" + partes[1] + "/" + partes[0];
     }
 
     function desenhar() {
@@ -76,8 +115,29 @@
       tbody.innerHTML = linhas;
     }
 
+    function desenharLancamentos(){
+      const lista = JSON.parse(api.listarJson());
+      const tbody = document.querySelector("#lista tbody");
+      let linhas = "";
+      for(const t of lista){
+        linhas += "<tr>"
+          + "<td>" + formatarData(t.data) + "</td>"
+          + "<td>" + esc(t.descricao) + "</td>"
+          + "<td>" + esc(t.categoria) + "</td>"
+          + "<td>" + t.valor + "</td>"
+          + "<td><button type='button' class='remover-lanc' data-id='" + t.id + "'>Remover</button></td>"
+          + "</tr>";
+      }
+      tbody.innerHTML = linhas;
+      document.getElementById("saldo").textContent = api.saldo();
+    }
+
     function salvarContas() {
       localStorage.setItem("Contas", api.exportarContas());
+    }
+
+    function salvarDados(){
+      localStorage.setItem("Dados", api.exportarDados());
     }
 
     document.querySelector("#grade tbody").addEventListener("change", evento => {
@@ -122,6 +182,48 @@
       salvarContas();
       desenhar();
     });
-  </script>
+   
+   document.getElementById("form-lancamento").addEventListener("submit", evento => {
+     evento.preventDefault();
+     const ehReceita = document.getElementById("tipo").value === "receita";
+     const erro = api.adicionar(
+      ehReceita,
+      document.getElementById("descricao").value.trim(),
+      document.getElementById("categoria").value.trim(),
+      document.getElementById("valor").value.trim(),
+      document.getElementById("data").value.trim()
+     );
+     const msg = document.getElementById("msg-lanc");
+     if(erro !== ""){
+      msg.textContent = erro;
+      return;
+     }
+     msg.textContent = "";
+     for(const id of ["descricao", "categoria", "valor", "data"]){
+      document.getElementById(id).value = "";
+    }
+    salvarDados();
+    desenharLancamentos();
+   });
+
+  document.querySelector("#lista tbody").addEventListener("click", evento => {
+      const botao = evento.target;
+      if (!botao.classList.contains("remover-lanc")) {
+        return;
+      }
+      const id = Number(botao.dataset.id);
+      if (!confirm("Remover este lançamento?")) {
+        return;
+      }
+      const erro = api.remover(id);
+      if (erro !== "") {
+        document.getElementById("msg-lanc").textContent = erro;
+        return;
+      }
+      salvarDados();
+      desenharLancamentos();
+    });
+  
+  </script> 
 </body>
 </html>
