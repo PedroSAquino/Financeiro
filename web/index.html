@@ -46,7 +46,14 @@
       <tbody></tbody>  
     </table>
   </section>
-
+  <section id= "resumo">
+    <h2>Resumo do mês</h2>
+    <label>Mês: <input type = "text" id = "mes-resumo" value = "12/2026" placeholder="MM/AAAA"> </label>
+    <p id = "msg-resumo"></p>
+    <ul id = "resumo-valores"></ul>
+    <h3>Gastos por categoria</h3>
+    <ul id = "resumo-categoria"></ul>
+  </section>
   <script src="financeiro.js"></script>
   <script>
     let api;
@@ -79,6 +86,14 @@
     function formatarData(iso){
       const partes = iso.split("-");
       return partes[2] + "/" + partes[1] + "/" + partes[0];
+    }
+    
+    function formatarCentavos(c){
+      const sinal = c < 0 ? "-" : "";
+      const abs = Math.abs(c);
+      const reais = Math.floor(abs/100);
+      const centavos = String(abs%100).padStart(2, "0");
+      return sinal + reais + "," + centavos;
     }
 
     function desenhar() {
