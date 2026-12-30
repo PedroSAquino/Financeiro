@@ -43,7 +43,7 @@
     <label>Buscar: <input type= "text" id ="buscar" placeholder="Descrição ou categoria" ></label>
     <table id = "lista">
       <thead>
-        <tr><th>Data</th><th>Descricao</th><th>Categoria</th><th>Valor</th><th></th></tr> 
+        <tr><th>Data</th><th>Descricao</th><th>Categoria</th><th>Valor</th><th></th><th></th></tr> 
       </thead>
       <tbody></tbody>  
     </table>
@@ -59,6 +59,7 @@
   <script src="financeiro.js"></script>
   <script>
     let api;
+    let idEditando = 0;
     const meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
      criarFinanceiro().then(modulo => {
@@ -152,6 +153,7 @@
         + "<td>" + esc(t.descricao) + "</td>"
         + "<td>" + esc(t.categoria) + "</td>"
         + "<td>" + t.valor + "</td>"
+        + "<td><button type ='button' class= 'editar-lanc' data-id ='" + t.id +"'>Editar</button></td>"
         + "<td><button type='button' class='remover-lanc' data-id='" + t.id + "'>Remover</button></td>"
         + "</tr>";
     }
@@ -254,23 +256,35 @@
    });
 
   document.querySelector("#lista tbody").addEventListener("click", evento => {
-      const botao = evento.target;
-      if (!botao.classList.contains("remover-lanc")) {
-        return;
-      }
-      const id = Number(botao.dataset.id);
-      if (!confirm("Remover este lançamento?")) {
-        return;
-      }
-      const erro = api.remover(id);
-      if (erro !== "") {
-        document.getElementById("msg-lanc").textContent = erro;
-        return;
-      }
-      salvarDados();
-      desenharLancamentos();
-      desenharResumo();
-    });
+    const botao = evento.target;
+
+    if (botao.classList.contains("editar-lanc")) {
+      idEditando = Number(botao.dataset.id);
+      const t = JSON.parse(api.listarJson()).find(x => x.id === idEditando);
+      document.getElementById("tipo").value = t.tipo === "R" ? "receita" : "despesa";
+      document.getElementById("descricao").value = t.descricao;
+      document.getElementById("categoria").value = t.categoria;
+      document.getElementById("valor").value = t.valor.replace("-","");
+      document.getElementById("data").value = formatarData(t.data);
+      return;
+    }
+
+    if (!botao.classList.contains("remover-lanc")) {
+      return;
+    }
+    const id = Number(botao.dataset.id);
+    if (!confirm("Remover este lançamento?")) {
+      return;
+    }
+    const erro = api.remover(id);
+    if (erro !== "") {
+      document.getElementById("msg-lanc").textContent = erro;
+      return;
+    }
+    salvarDados();
+    desenharLancamentos();
+    desenharResumo();
+  });
   
   </script> 
 </body>
