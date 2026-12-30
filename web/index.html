@@ -234,19 +234,23 @@
    document.getElementById("form-lancamento").addEventListener("submit", evento => {
      evento.preventDefault();
      const ehReceita = document.getElementById("tipo").value === "receita";
-     const erro = api.adicionar(
-      ehReceita,
-      document.getElementById("descricao").value.trim(),
-      document.getElementById("categoria").value.trim(),
-      document.getElementById("valor").value.trim(),
-      document.getElementById("data").value.trim()
-     );
+     const descricao = document.getElementById("descricao").value.trim();
+     const categoria = document.getElementById("categoria").value.trim();
+     const valor = document.getElementById("valor").value.trim();
+     const data = document.getElementById("data").value.trim();
      const msg = document.getElementById("msg-lanc");
+     let erro;
+    if (idEditando !== 0) {
+      erro = api.editar(idEditando, ehReceita, descricao, categoria, valor, data);
+    } else {
+      erro = api.adicionar(ehReceita, descricao, categoria, valor, data);
+    }
      if(erro !== ""){
       msg.textContent = erro;
       return;
      }
      msg.textContent = "";
+     idEditando = 0;
      for(const id of ["descricao", "categoria", "valor", "data"]){
       document.getElementById(id).value = "";
     }
