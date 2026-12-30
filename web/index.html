@@ -36,7 +36,7 @@
     <input type = "text" id= "categoria" placeholder = "Categoria">
     <input type = "text" id = "valor" placeholder = "Valor (ex: 180,50)">
     <input type = "text" id = "data" placeholder = "Data (DD/MM/AAAA)">
-    <button type = "submit">Adicionar</button>
+    <button type = "submit" id = "botao-lanc">Adicionar</button>
     </form>
     <p id="msg-lanc"></p>
     <label>Filtrar mês: <input type="text" id="filtro-mes" placeholder="MM/AAAA"></label>
@@ -251,6 +251,7 @@
      }
      msg.textContent = "";
      idEditando = 0;
+     document.getElementById("botao-lanc").textContent = "Adicionar"; 
      for(const id of ["descricao", "categoria", "valor", "data"]){
       document.getElementById(id).value = "";
     }
@@ -270,6 +271,7 @@
       document.getElementById("categoria").value = t.categoria;
       document.getElementById("valor").value = t.valor.replace("-","");
       document.getElementById("data").value = formatarData(t.data);
+      document.getElementById("botao-lanc").textContent = "Salvar";
       return;
     }
 
