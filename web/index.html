@@ -61,7 +61,6 @@
 
      criarFinanceiro().then(modulo => {
       api = new modulo.Api();
-
       const salvo = localStorage.getItem("Contas");
       if (salvo) {
         api.importarContas(salvo);
@@ -74,9 +73,10 @@
           document.getElementById("msg-lanc").textContent = erro;
         }
       }
-
       desenhar();
       desenharLancamentos();
+      desenharResumo();
+      document.getElementById("mes-resumo").addEventListener("change", desenharResumo);
     });
 
     function esc(t) {
@@ -145,6 +145,25 @@
       }
       tbody.innerHTML = linhas;
       document.getElementById("saldo").textContent = api.saldo();
+    }
+
+  function desenharResumo() {
+    const mes = document.getElementById("mes-resumo").value;
+    if (mes === "") {
+      return;
+    }
+    const r = JSON.parse(api.resumoJson(mes));
+    document.getElementById("resumo-valores").innerHTML =
+      "<li>Receitas: R$ " + formatarCentavos(r.receitas) + "</li>" +
+      "<li>Despesas: R$ " + formatarCentavos(r.despesas) + "</li>" +
+      "<li>Resultado: R$ " + formatarCentavos(r.resultado) + "</li>" +
+      "<li>Acumulado: R$ " + formatarCentavos(r.acumulado) + "</li>" +
+      "<li>Saldo: R$ " + formatarCentavos(r.saldo) + "</li>";
+      let itens = "";
+      for(const c of r.categorias){
+        itens += "<li>" + esc(c.categoria) + ": R$ " + formatarCentavos(c.centavos) + "</li>";
+      }
+      document.getElementById("resumo-categoria").innerHTML = itens;
     }
 
     function salvarContas() {
@@ -219,6 +238,7 @@
     }
     salvarDados();
     desenharLancamentos();
+    desenharResumo();
    });
 
   document.querySelector("#lista tbody").addEventListener("click", evento => {
@@ -237,6 +257,7 @@
       }
       salvarDados();
       desenharLancamentos();
+      desenharResumo();
     });
   
   </script> 
