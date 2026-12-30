@@ -40,6 +40,7 @@
     </form>
     <p id="msg-lanc"></p>
     <label>Filtrar mês: <input type="text" id="filtro-mes" placeholder="MM/AAAA"></label>
+    <label>Buscar: <input type= "text" id ="buscar" placeholder="Descrição ou categoria" ></label>
     <table id = "lista">
       <thead>
         <tr><th>Data</th><th>Descricao</th><th>Categoria</th><th>Valor</th><th></th></tr> 
@@ -79,6 +80,7 @@
       desenharResumo();
       document.getElementById("mes-resumo").addEventListener("change", desenharResumo);
       document.getElementById("filtro-mes").addEventListener("change", desenharLancamentos);
+      document.getElementById("buscar").addEventListener("input", desenharLancamentos);
     });
 
     function esc(t) {
@@ -132,24 +134,30 @@
       tbody.innerHTML = linhas;
     }
 
-    function desenharLancamentos(){
-      const filtro = document.getElementById("filtro-mes").value;
-      const texto = filtro === "" ? api.listarJson() : api.filtrarJson(filtro);
-      const lista = JSON.parse(texto);
-      const tbody = document.querySelector("#lista tbody");
-      let linhas = "";
-      for(const t of lista){
-        linhas += "<tr>"
-          + "<td>" + formatarData(t.data) + "</td>"
-          + "<td>" + esc(t.descricao) + "</td>"
-          + "<td>" + esc(t.categoria) + "</td>"
-          + "<td>" + t.valor + "</td>"
-          + "<td><button type='button' class='remover-lanc' data-id='" + t.id + "'>Remover</button></td>"
-          + "</tr>";
-      }
-      tbody.innerHTML = linhas;
-      document.getElementById("saldo").textContent = api.saldo();
+  function desenharLancamentos() {
+    const filtro = document.getElementById("filtro-mes").value;
+    const busca = document.getElementById("buscar").value.trim();
+    let texto;
+    if (busca !== "") {
+      texto = api.buscarJson(busca);
+    } else {
+      texto = filtro === "" ? api.listarJson() : api.filtrarJson(filtro);
     }
+    const lista = JSON.parse(texto);
+    const tbody = document.querySelector("#lista tbody");
+    let linhas = "";
+    for (const t of lista) {
+      linhas += "<tr>"
+        + "<td>" + formatarData(t.data) + "</td>"
+        + "<td>" + esc(t.descricao) + "</td>"
+        + "<td>" + esc(t.categoria) + "</td>"
+        + "<td>" + t.valor + "</td>"
+        + "<td><button type='button' class='remover-lanc' data-id='" + t.id + "'>Remover</button></td>"
+        + "</tr>";
+    }
+    tbody.innerHTML = linhas;
+    document.getElementById("saldo").textContent = api.saldo();
+  }
 
   function desenharResumo() {
     const mes = document.getElementById("mes-resumo").value;
