@@ -17,6 +17,8 @@
     text-align: left;
     border-bottom: 1px solid #ddd; 
   }
+  .receita {color: green;}
+  .despesa {color: #c00;}
 </style>
   <meta charset="UTF-8">
   <title>Financeiro</title>
@@ -165,12 +167,13 @@
     const tbody = document.querySelector("#lista tbody");
     let linhas = "";
     for (const t of lista) {
+      const classe = (t.tipo === "R") ? "receita" : "despesa";
       linhas += "<tr>"
         + "<td>" + formatarData(t.data) + "</td>"
         + "<td>" + esc(t.descricao) + "</td>"
         + "<td>" + esc(t.categoria) + "</td>"
-        + "<td>" + t.valor + "</td>"
-        + "<td><button type ='button' class= 'editar-lanc' data-id ='" + t.id +"'>Editar</button></td>"
+        + "<td class='" + classe + "'>" + t.valor + "</td>"
+        + "<td><button type='button' class='editar-lanc' data-id='" + t.id + "'>Editar</button></td>"
         + "<td><button type='button' class='remover-lanc' data-id='" + t.id + "'>Remover</button></td>"
         + "</tr>";
     }
