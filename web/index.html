@@ -262,7 +262,6 @@
 
   document.querySelector("#lista tbody").addEventListener("click", evento => {
     const botao = evento.target;
-
     if (botao.classList.contains("editar-lanc")) {
       idEditando = Number(botao.dataset.id);
       const t = JSON.parse(api.listarJson()).find(x => x.id === idEditando);
@@ -286,6 +285,11 @@
     if (erro !== "") {
       document.getElementById("msg-lanc").textContent = erro;
       return;
+    }
+    if (id === idEditando) {
+      idEditando = 0;
+      document.getElementById("botao-lanc").textContent = "Adicionar";
+      document.getElementById("form-lancamento").reset();
     }
     salvarDados();
     desenharLancamentos();
