@@ -4,10 +4,11 @@
 <style>
   body {
     font-family: "verdana", sans-serif; 
-    max-width: 900px;                
+    max-width: 95%;                
     margin: 20px auto;      
     padding: 0 20px;      
-    background-color: #f2f4f7;   
+    background-color: #f2f4f7;  
+    background: #123a2f url("fundo6.svg") repeat fixed;
   }
   table {
     width: 100%;
@@ -24,11 +25,11 @@
   .receita {color: green;}
   .despesa {color: #c00;}
   section{
-    background-color: white;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 1px 4px rgba(0,0,0.1);
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: none;
   } 
   input, select, button {
     font: inherit;
@@ -61,14 +62,87 @@
     flex: 1;
     min-width: 0;
   }
+  h1{
+    background-color: #1e3a8a;
+    color: white;
+    padding: 16px 20px;
+    border-radius: 10px;
+  }
+  section h2{
+    margin-top: 0;
+  }
+  #lista th{
+    color: #6b7280;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+  #lista tr:hover {
+    background-color: #f9fafb;
+  }
+  #topo {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 24px;
+  }
+  #saldo{
+    font-size: 32px;
+    font-weight: bold;
+  }
+  /* Paleta verde e dourado */
+h1 {
+  background-color: #123a2f;
+  color: #d4af5a;
+  border: 2px solid #d4af5a;
+}
+h2 { color: #17503e; }
 
+section {
+  background-color: rgba(255, 253, 247, 0.96);
+  border-top: 4px solid #d4af5a;
+}
+
+th, td { border-bottom-color: #e8dcb8; }
+#lista th { color: #8a6d1f; }
+#lista tr:hover { background-color: #f7f1df; }
+#saldo { color: #17503e; }
+
+input, select { border-color: #cdbb85; }
+input[type="checkbox"] { accent-color: #1f6f50; }
+
+button {
+  background-color: #1f6f50;
+  border-color: #d4af5a;
+}
+.remover-lanc {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+}
+.trilho {
+  height : 14px;
+  background-color: #e8dcb8;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.preenchido{
+  height: 100%;
+  background-color: #1f6f50;
+}
 </style>
   <meta charset="UTF-8">
   <title>Financeiro</title>
 </head>
 <body>
   <h1>Financeiro</h1>
-
+  <div id = "topo">
+    <section id = "restante">
+      <h2>Restante</h2>
+      <p>Saldo: R$ <span id="saldo">0,00</span></p>
+    </section>
+    <section id = "mercado">
+      <h2>Dólar e selic</h2>
+      <p>Em breve...</p>
+    </section>
+  </div>  
   <section id="contas-fixas">
     <h2>Contas fixas</h2>
 
@@ -88,7 +162,6 @@
 
   <section id="lancamentos">
     <h2>Lançamentos</h2>
-    <p>Saldo: R$ <span id="saldo">0,00</span></p>
     <form id = "form-lancamento">
       <select id = "tipo">
         <option value = "receita">Receita</option>
@@ -118,6 +191,16 @@
     <h3>Gastos por categoria</h3>
     <ul id = "resumo-categoria"></ul>
   </section>
+  <section id="metas">
+    <h2>Metas</h2>
+    <form id="form-meta">
+      <input id="meta-nome" placeholder="Nome da meta">
+      <input id="meta-alvo" placeholder="Valor alvo (ex: 2000,00)">
+      <button type="submit">Criar meta</button>
+    </form>
+    <p id="msg-meta"></p>
+    <div id="lista-metas"></div>   <!-- esta linha -->
+  </section>
   <script src="financeiro.js"></script>
   <script>
     let api;
@@ -146,7 +229,35 @@
       document.getElementById("mes-resumo").addEventListener("change", desenharResumo);
       document.getElementById("filtro-mes").addEventListener("change", desenharLancamentos);
       document.getElementById("buscar").addEventListener("input", desenharLancamentos);
-    });
+      api.importarMetas(localStorage.getItem("Metas")||"");
+      desenharMetas();
+      document.getElementById("form-meta").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = document.getElementById("meta-nome").value.trim();
+        const alvo = document.getElementById("meta-alvo").value;
+        const erro = api.adicionarMeta(nome, alvo);
+        document.getElementById("msg-meta").textContent = erro;
+        if(erro === ""){
+          salvarMetas();
+          desenharMetas();
+          e.target.reset;
+        }
+      });
+      document.getElementById("lista-metas").addEventListener("click", (e) => {
+        if(!e.target.classList.contains("depositar")){
+          return;
+        }
+        const i = e.target.dataset.i;
+        const nome = JSON.parse(api.metasJson())[i].nome;
+        const valor = document.getElementById("dep-" + i).value;
+        const erro = api.depositarMeta(nome, valor);
+        document.getElementById("msg-meta").textContent = erro;
+        if(erro === ""){
+          salvarMetas();
+          desenharMetas();
+        }
+      });
+      });
 
     function esc(t) {
       return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -252,6 +363,25 @@
     function salvarDados(){
       localStorage.setItem("Dados", api.exportarDados());
     }
+
+    function salvarMetas(){
+      localStorage.setItem("Metas", api.exportarMetas());
+    }
+
+    function desenharMetas(){
+      const metas = JSON.parse(api.metasJson());
+      let html = "";
+      for(const [i, m] of metas.entries()){
+        html += "<p>" + esc(m.nome) + ": " + m.percentual + "% - R$ "
+             + formatarCentavos(m.guardado) + " de R$ " + formatarCentavos(m.alvo) + "</p>"
+             + "<div class='trilho'><div class='preenchido' style='width:"   
+             + m.percentual + "%'></div></div>"
+             + "<p><input id='dep-" + i + "' placeholder='Valor'> "
+             + "<button type='button' class='depositar' data-i='" + i + "'>Depositar</button></p>"; 
+      }
+      document.getElementById("lista-metas").innerHTML = html;
+      }
+      
 
     document.querySelector("#grade tbody").addEventListener("change", evento => {
       const caixa = evento.target;
