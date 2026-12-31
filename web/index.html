@@ -6,7 +6,8 @@
     font-family: "verdana", sans-serif; 
     max-width: 900px;                
     margin: 20px auto;      
-    padding: 0 20px;         
+    padding: 0 20px;      
+    background-color: #f2f4f7;   
   }
   table {
     width: 100%;
@@ -17,8 +18,50 @@
     text-align: left;
     border-bottom: 1px solid #ddd; 
   }
+  #contas-fixas th, #contas-fixas td {
+  padding: 10px 6px;
+  }
   .receita {color: green;}
   .despesa {color: #c00;}
+  section{
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0.1);
+  } 
+  input, select, button {
+    font: inherit;
+    font-size: 14px;
+    padding: 8px, 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  button{
+    background-color: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    cursor: pointer;
+  }
+  button:hover{
+    filter: brightness(0,9);
+  }
+  .remover-lanc{
+    background-color: #dc2626;
+    border-color: #dc2626;
+  }
+  #contas-fixas input:not([type="checkbox"]) {
+  width: 240px;
+  }
+  #form-lancamento{
+    display: flex;
+    gap: 8px;
+  }
+  #form-lancamento input{
+    flex: 1;
+    min-width: 0;
+  }
+
 </style>
   <meta charset="UTF-8">
   <title>Financeiro</title>
