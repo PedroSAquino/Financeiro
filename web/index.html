@@ -87,7 +87,6 @@
       if (salvo) {
         api.importarContas(salvo);
       }
-
       const dados = localStorage.getItem("Dados");
       if (dados) {
         const erro = api.importarDados(dados);
@@ -95,6 +94,9 @@
           document.getElementById("msg-lanc").textContent = erro;
         }
       }
+      const hoje = new Date();
+      const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+      document.getElementById("mes-resumo").value = mes + "/" + hoje.getFullYear();
       desenhar();
       desenharLancamentos();
       desenharResumo();
