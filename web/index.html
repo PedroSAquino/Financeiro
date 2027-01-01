@@ -173,6 +173,7 @@ button {
     <input type = "text" id = "data" placeholder = "Data (DD/MM/AAAA)">
     <button type = "submit" id = "botao-lanc">Adicionar</button>
     </form>
+    <button type = "button" id = "botao-exportar">Exportar Lançamentos</button>
     <p id="msg-lanc"></p>
     <label>Filtrar mês: <input type="text" id="filtro-mes" placeholder="MM/AAAA"></label>
     <label>Buscar: <input type= "text" id ="buscar" placeholder="Descrição ou categoria" ></label>
@@ -256,6 +257,15 @@ button {
           salvarMetas();
           desenharMetas();
         }
+      });
+      document.getElementById('botao-exportar').addEventListener('click', () =>{
+        const texto = api.exportarDados();
+        const blob = new Blob([texto], { type: "text/plain"});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'dados.txt';
+        link.click();
+        URL.revokeObjectURL(link.href);
       });
       });
 
