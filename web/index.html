@@ -145,11 +145,11 @@ button {
   </div>  
   <section id="contas-fixas">
     <h2>Contas fixas</h2>
-
     <form id="form-conta">
       <input type="text" id="nome-conta" placeholder="Nome da conta (ex.: Cemig)">
       <button type="submit">Adicionar conta</button>
     </form>
+    <label>Importar contas: <input type="file" id="arquivo-contas" accept=".txt"></label>
     <button type ="button" id ="botao-exportar-contas">Exportar Contas</button>
     <label>Ano: <input type="number" id="ano"></label>
     <p id="msg-contas"></p>
@@ -200,9 +200,10 @@ button {
       <input id="meta-alvo" placeholder="Valor alvo (ex: 2000,00)">
       <button type="submit">Criar meta</button>
     </form>
+    <label>Importar metas: <input type = "file" id = "arquivo-metas" accept = ".txt"></label>
     <button type = "button" id= "botao-exportar-metas">Exportar Metas</button>
     <p id="msg-meta"></p>
-    <div id="lista-metas"></div>   <!-- esta linha -->
+    <div id="lista-metas"></div>   
   </section>
   <script src="financeiro.js"></script>
   <script>
@@ -270,28 +271,12 @@ button {
       document.getElementById('botao-exportar-metas').addEventListener('click', () => {
         baixar('metas.txt', api.exportarMetas());
       });
-      document.getElementById('arquivo-dados').addEventListener('change', (evento) => {
-        const arquivo = evento.target.files[0];
-        if(!arquivo){
-          return;
-        }
-        arquivo.text().then((texto) =>{
-          if(!confirm('Importar vai substituir os lançamentos atuais. Continuar?')){
-            evento.target.value = '';
-            return;
-          }
-          const erro = api.importarDados(texto);
-          if(erro === ""){
-            salvarDados();
-            desenhar();
-            desenharLancamentos();
-            document.getElementById('msg-lanc').textContent = 'Lançamentos importados.';
-          } else{
-            document.getElementById('msg-lanc').textContent = erro;
-          }
-          evento.target.value = '';
-        });
-      });
+      ligarImportacao('arquivo-dados', 'os lançamentos',
+        (t) => api.importarDados(t), salvarDados);
+      ligarImportacao('arquivo-contas', 'as contas',
+        (t) => api.importarContas(t), salvarContas);
+      ligarImportacao('arquivo-metas', 'as metas',
+        (t) => api.importarMetas(t), salvarMetas);  
       });
       
     function esc(t) {
@@ -423,7 +408,29 @@ button {
       link.download = nome;
       link.click();
       URL.revokeObjectURL(link.href);
-    }  
+    }
+
+    function ligarImportacao(id, nome, importar, salvar){
+      document.getElementById(id).addEventListener('change', (evento) =>{
+        const arquivo = evento.target.files[0];
+        if(!arquivo){
+          return;
+        }
+        arquivo.text().then((texto) => {
+          if(confirm('Substituir ' + nome + ' atuais?')){
+            const erro = importar(texto);
+            if(erro === ""){
+              salvar();
+              desenhar();
+              desenharLancamentos();
+            }
+            alert (erro === '' ? 'Importado com sucesso' : erro);
+            }
+            evento.target.value = '';
+          });
+        });
+      };
+    
 
     document.querySelector("#grade tbody").addEventListener("change", evento => {
       const caixa = evento.target;
