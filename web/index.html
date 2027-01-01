@@ -174,6 +174,7 @@ button {
     <button type = "submit" id = "botao-lanc">Adicionar</button>
     </form>
     <button type = "button" id = "botao-exportar">Exportar Lançamentos</button>
+    <label>Importar lançamentos: <input type="file" id="arquivo-dados" accept=".txt"></label>
     <p id="msg-lanc"></p>
     <label>Filtrar mês: <input type="text" id="filtro-mes" placeholder="MM/AAAA"></label>
     <label>Buscar: <input type= "text" id ="buscar" placeholder="Descrição ou categoria" ></label>
@@ -268,6 +269,28 @@ button {
       });
       document.getElementById('botao-exportar-metas').addEventListener('click', () => {
         baixar('metas.txt', api.exportarMetas());
+      });
+      document.getElementById('arquivo-dados').addEventListener('change', (evento) => {
+        const arquivo = evento.target.files[0];
+        if(!arquivo){
+          return;
+        }
+        arquivo.text().then((texto) =>{
+          if(!confirm('Importar vai substituir os lançamentos atuais. Continuar?')){
+            evento.target.value = '';
+            return;
+          }
+          const erro = api.importarDados(texto);
+          if(erro === ""){
+            salvarDados();
+            desenhar();
+            desenharLancamentos();
+            document.getElementById('msg-lanc').textContent = 'Lançamentos importados.';
+          } else{
+            document.getElementById('msg-lanc').textContent = erro;
+          }
+          evento.target.value = '';
+        });
       });
       });
       
