@@ -150,8 +150,8 @@ button {
       <input type="text" id="nome-conta" placeholder="Nome da conta (ex.: Cemig)">
       <button type="submit">Adicionar conta</button>
     </form>
-
-    <label>Ano: <input type="number" id="ano" value="ano"></label>
+    <button type ="button" id ="botao-exportar-contas">Exportar Contas</button>
+    <label>Ano: <input type="number" id="ano"></label>
     <p id="msg-contas"></p>
 
     <table id="grade">
@@ -199,6 +199,7 @@ button {
       <input id="meta-alvo" placeholder="Valor alvo (ex: 2000,00)">
       <button type="submit">Criar meta</button>
     </form>
+    <button type = "button" id= "botao-exportar-metas">Exportar Metas</button>
     <p id="msg-meta"></p>
     <div id="lista-metas"></div>   <!-- esta linha -->
   </section>
@@ -224,6 +225,7 @@ button {
       const hoje = new Date();
       const mes = String(hoje.getMonth() + 1).padStart(2, "0");
       document.getElementById("mes-resumo").value = mes + "/" + hoje.getFullYear();
+      document.getElementById("ano").value = hoje.getFullYear(); 
       desenhar();
       desenharLancamentos();
       desenharResumo();
@@ -258,17 +260,17 @@ button {
           desenharMetas();
         }
       });
-      document.getElementById('botao-exportar').addEventListener('click', () =>{
-        const texto = api.exportarDados();
-        const blob = new Blob([texto], { type: "text/plain"});
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'dados.txt';
-        link.click();
-        URL.revokeObjectURL(link.href);
+      document.getElementById('botao-exportar').addEventListener('click', () => {
+        baixar('dados.txt', api.exportarDados());
+      });
+      document.getElementById('botao-exportar-contas').addEventListener('click', () => {
+        baixar('contas.txt', api.exportarContas());
+      });
+      document.getElementById('botao-exportar-metas').addEventListener('click', () => {
+        baixar('metas.txt', api.exportarMetas());
       });
       });
-
+      
     function esc(t) {
       return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
@@ -391,7 +393,14 @@ button {
       }
       document.getElementById("lista-metas").innerHTML = html;
       }
-      
+    function baixar(nome, texto){
+      const blob = new Blob([texto], { type : 'text/plain'});
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = nome;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }  
 
     document.querySelector("#grade tbody").addEventListener("change", evento => {
       const caixa = evento.target;
