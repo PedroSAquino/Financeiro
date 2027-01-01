@@ -302,3 +302,13 @@ std::string Api::importarMetas(const std::string& texto){
     _metas = temp;
     return "";
 }
+
+std::string Api::removerMeta(const std::string& nome){
+    for(std::size_t i = 0; i < _metas.size(); i++){
+        if(_metas[i].getNome() == nome){
+            _metas.erase(_metas.begin() + i);
+            return "";
+        }
+    }
+    return "Meta não encontrada";
+}

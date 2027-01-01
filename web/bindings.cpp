@@ -27,5 +27,7 @@ EMSCRIPTEN_BINDINGS(financeiro) {
         .function("depositarMeta", &Api::depositarMeta)
         .function("metasJson", &Api::metasJson)
         .function("exportarMetas", &Api::exportarMetas)
-        .function("importarMetas", &Api::importarMetas);
+        .function("importarMetas", &Api::importarMetas)
+        .function("removerMeta", &Api::removerMeta);
+
 }

@@ -12,4 +12,7 @@ int main() {
     Api copia;
     std::cout << copia.importarMetas(api.exportarMetas()) << "\n";  // vazio
     std::cout << copia.metasJson() << "\n";   // igual ao original
+    std::cout << api.removerMeta("Carro") << "\n";   // erro
+    std::cout << api.removerMeta("Viagem") << "\n";  // vazio
+    std::cout << api.metasJson() << "\n";            // []
 }

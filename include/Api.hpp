@@ -34,6 +34,7 @@ class Api {
   std::string metasJson() const;
   std::string exportarMetas() const;
   std::string importarMetas(const std::string& texto);
+  std::string removerMeta(const std::string& nome);
 };
 
 

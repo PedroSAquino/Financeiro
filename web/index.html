@@ -249,6 +249,14 @@ button {
         }
       });
       document.getElementById("lista-metas").addEventListener("click", (e) => {
+        if(e.target.classList.contains("remover-meta")){
+          const nome = JSON.parse(api.metasJson())[e.target.dataset.i].nome;
+          if(confirm('Remover a meta ' + nome + '?')){
+            document.getElementById("msg-meta").textContent = api.removerMeta(nome);
+            salvarMetas();
+            desenharMetas();
+          }
+        }
         if(!e.target.classList.contains("depositar")){
           return;
         }
@@ -396,11 +404,13 @@ button {
              + formatarCentavos(m.guardado) + " de R$ " + formatarCentavos(m.alvo) + "</p>"
              + "<div class='trilho'><div class='preenchido' style='width:"   
              + m.percentual + "%'></div></div>"
-             + "<p><input id='dep-" + i + "' placeholder='Valor'> "
-             + "<button type='button' class='depositar' data-i='" + i + "'>Depositar</button></p>"; 
+             + "<p><input id='dep-" + i + "' placeholder='Valor'> " 
+             + "<button type='button' class='depositar' data-i='" + i + "'>Depositar</button>"
+             + "<button type='button' class='remover-meta' data-i='" + i + "'>Remover</button></p>";
       }
       document.getElementById("lista-metas").innerHTML = html;
       }
+
     function baixar(nome, texto){
       const blob = new Blob([texto], { type : 'text/plain'});
       const link = document.createElement('a');
@@ -423,6 +433,8 @@ button {
               salvar();
               desenhar();
               desenharLancamentos();
+              desenharResumo();
+              desenharMetas();
             }
             alert (erro === '' ? 'Importado com sucesso' : erro);
             }
