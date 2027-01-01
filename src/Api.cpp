@@ -214,3 +214,91 @@ std::string Api::importarContas(const std::string& texto) {
     }
     return "";
 }
+
+std::string Api::adicionarMeta(const std::string& nome, const std::string& alvo){
+    for(const Meta& m : _metas){
+        if(m.getNome() == nome){
+            return "Já existe uma meta com esse nome";
+         }
+     }
+     try{
+        long long centavos = converterValor(alvo);
+        _metas.push_back(Meta(nome, centavos));
+    }
+    catch (const std::exception& e){
+        return e.what();
+    }
+    return "";
+}
+
+std::string Api::depositarMeta(const std::string&nome, const std::string& valor){
+    for(Meta& m : _metas){
+        if(m.getNome() == nome){
+            try{
+                m.depositar(converterValor(valor));
+            } catch(const std::exception& e){
+                return e.what();
+            }
+            return "";
+        }
+    }
+    return "Nome não encontrado";
+}
+
+std::string Api::metasJson() const{
+    std::string json = "[";
+    for(std::size_t i = 0; i<_metas.size(); i++){
+        const Meta& m = _metas[i];   
+        if (i > 0) {
+            json += ",";
+        }
+        json += "{\"nome\":\"" + escaparJson(m.getNome()) + "\"";
+        json += ",\"alvo\":" + std::to_string(m.getAlvo());
+        json += ",\"guardado\":" + std::to_string(m.getGuardado());
+        json += ",\"percentual\":" + std::to_string(m.percentual());
+        json += "}";
+    }
+    json += "]";
+    return json;
+}
+
+std::string Api::exportarMetas() const{
+    std::string texto;
+    for(const Meta& m: _metas){
+        texto += "M;" + m.getNome() + ";" + std::to_string(m.getAlvo()) + ";"
+                 + std::to_string(m.getGuardado()) + "\n";
+    }
+    return texto;
+}
+
+std::string Api::importarMetas(const std::string& texto){
+    std::vector<Meta> temp;
+    std::istringstream entrada(texto);
+    std::string linha;
+    try {
+        while(std::getline(entrada,linha)){
+            if(linha.empty()){
+                continue;
+            }
+            std::istringstream campos(linha);
+            std::string tipo, nome, alvo, guardado;
+            std::getline(campos, tipo, ';');
+            std::getline(campos, nome, ';');
+            std::getline(campos, alvo, ';');
+            std::getline(campos, guardado);
+            if(tipo != "M"){
+                return "Linha de meta inválida";
+            }
+            Meta m(nome, std::stoll(alvo));
+            long long valor = std::stoll(guardado);
+            if(valor > 0){
+                m.depositar(valor);
+            }
+            temp.push_back(m);
+        }
+    } catch (const std::exception&){
+        return "Arquivo de metas inválido.";
+    }
+    _metas = temp;
+    return "";
+}
